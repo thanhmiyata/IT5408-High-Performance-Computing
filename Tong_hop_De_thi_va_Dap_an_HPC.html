@@ -481,6 +481,48 @@
         line-height: 1.45;
       }
 
+      .q-title-vi {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-block-start: -0.35rem;
+      }
+
+      .opt-text-wrap {
+        display: grid;
+        gap: 0.12rem;
+      }
+
+      .opt-vi {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+
+      .hide-vi :is(.q-title-vi, .opt-vi) {
+        display: none;
+      }
+
+      .formula-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .formula-box {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        overflow-x: auto;
+      }
+
       .options-list {
         list-style: none;
         display: grid;
@@ -707,7 +749,7 @@
       <div class="header-top">
         <div>
           <h1>Tổng hợp Đề thi &amp; Đáp án IT5408 — Tính toán hiệu năng cao</h1>
-          <p class="subtitle">Trích xuất đầy đủ từ 24 file ảnh (21 ảnh duy nhất, 3 ảnh trùng lặp) trong thư mục <code>old-exam/</code>, kèm đáp án &amp; giải thích ngắn gọn.</p>
+          <p class="subtitle">Trích xuất đầy đủ từ 24 file ảnh (21 ảnh duy nhất) và 2 tài liệu tổng hợp (<code>HPC_Tong_hop_Tieng_Viet.docx</code>, <code>On_tap_IT4130E_song_ngu.docx</code>) trong thư mục <code>old-exam/</code>.</p>
         </div>
         <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng hoặc tối">
           <span class="label-dark">🌙 Giao diện tối</span>
@@ -739,6 +781,7 @@
           <input type="search" id="search-input" class="search-input" placeholder="Tìm từ khóa (MPI, CUDA, NUMA...)">
         </search>
         <button type="button" class="btn" data-filter-type="all" id="type-toggle">Loại: Tất cả</button>
+        <button type="button" class="btn" id="vi-toggle" aria-pressed="true">Dịch Việt: Bật</button>
         <button type="button" class="btn btn-primary" id="toggle-all-btn" command="--toggle-all" aria-expanded="true">
           <span class="expand">Mở tất cả đáp án</span>
           <span class="collapse">Thu gọn đáp án</span>
@@ -753,24 +796,44 @@
       <a href="#de2">Đề 2 (MISD + CentralDiff + Gather)</a>
       <a href="#de3">Đề 3 (HPC.1.png)</a>
       <a href="#de4">Đề 4 (Cuối kỳ 20222 &amp; OpenMP)</a>
-      <a href="#image-mapping">Bảng đối chiếu file ảnh</a>
+      <a href="#reference-formulas">Công thức bổ sung (LBM)</a>
+      <a href="#image-mapping">Bảng đối chiếu nguồn</a>
     </nav>
 
     <div id="questions-root"></div>
     <p class="empty-state is-hidden" id="empty-state">Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</p>
 
+    <section class="exam-section" id="reference-formulas" aria-labelledby="formula-heading">
+      <div class="section-header">
+        <h2 id="formula-heading">Công thức &amp; Ghi chú bổ sung (từ tài liệu bạn gửi)</h2>
+        <p class="section-meta">Công thức rời xuất hiện trong bộ ảnh gốc của <code>On_tap_IT4130E_song_ngu.docx</code>.</p>
+      </div>
+      <div class="formula-card">
+        <p class="q-title">Phương trình Lattice Boltzmann (mô hình BGK — Bhatnagar-Gross-Krook)</p>
+        <div class="formula-box">f<sub>i</sub>(x + c<sub>i</sub>Δt, t + Δt) = f<sub>i</sub>(x, t) − ω[f<sub>i</sub>(x, t) − f<sub>i</sub><sup>eq</sup>(x, t)]</div>
+        <p class="explain-line">
+          <strong>Ý nghĩa:</strong> Kết hợp hai bước <em>va chạm (collision)</em> và <em>lan truyền (streaming)</em> trên lưới. Trong đó:
+          <code>f<sub>i</sub></code> là hàm phân bố mật độ hạt theo hướng <code>i</code>;
+          <code>c<sub>i</sub></code> là vận tốc rời rạc;
+          <code>Δt</code> là bước thời gian;
+          <code>ω</code> là tham số thư giãn (relaxation parameter);
+          <code>f<sub>i</sub><sup>eq</sup></code> là hàm phân bố cân bằng.
+        </p>
+      </div>
+    </section>
+
     <section class="exam-section" id="image-mapping" aria-labelledby="mapping-heading">
       <div class="section-header">
-        <h2 id="mapping-heading">Bảng đối chiếu 24 file ảnh trong <code>old-exam/</code></h2>
-        <p class="section-meta">Đã kiểm tra mã băm MD5 để phát hiện chính xác các file trùng lặp và các ảnh chụp cận cảnh cùng một trang đề.</p>
+        <h2 id="mapping-heading">Bảng đối chiếu nguồn (24 file ảnh &amp; 2 file DOCX trong <code>old-exam/</code>)</h2>
+        <p class="section-meta">Đã kiểm tra mã băm MD5 để phát hiện chính xác các file trùng lặp và gộp đầy đủ nội dung từ 2 file <code>.docx</code>.</p>
       </div>
       <div class="mapping-table-wrap">
         <table>
           <thead>
             <tr>
               <th>Bộ đề</th>
-              <th>Tên file ảnh</th>
-              <th>Nội dung chứa trong ảnh</th>
+              <th>Tên file nguồn</th>
+              <th>Nội dung chứa trong nguồn</th>
               <th>Ghi chú</th>
             </tr>
           </thead>
@@ -846,6 +909,18 @@
               <td><code>Image.jpg</code></td>
               <td>Phần OpenMP tính tích phân (Code B) + Ex2 MPI gửi về process 1</td>
               <td>Phần trên của trang bị cắt, còn đoạn giữa vòng lặp OpenMP</td>
+            </tr>
+            <tr>
+              <td>Bổ sung (.docx)</td>
+              <td><code>HPC_Tong_hop_Tieng_Viet.docx</code></td>
+              <td>22 câu trắc nghiệm (gồm Q18–Q21 bị thiếu ảnh) + CUDA 5 chỗ trống (256 threads/block) + MPI <code>Send/Recv</code></td>
+              <td>Đã bổ sung Q18–Q21, bản CUDA 5 blanks và cách giải <code>MPI_Send/MPI_Recv</code> vào Đề 4</td>
+            </tr>
+            <tr>
+              <td>Bổ sung (.docx)</td>
+              <td><code>On_tap_IT4130E_song_ngu.docx</code></td>
+              <td>Bản dịch song ngữ Anh – Việt của Đề 3 &amp; Đề 4 + công thức Lattice Boltzmann (BGK)</td>
+              <td>Đã tích hợp dòng dịch tiếng Việt (có nút bật/tắt) và mục Công thức LBM</td>
             </tr>
           </tbody>
         </table>
@@ -1598,17 +1673,24 @@ int main(int argc, char *argv[]) {
       },
       {
         id: "de3",
-        title: "Đề 3 — File HPC.1.png (Trang 1: Q1 – Q13)",
-        meta: "Ảnh chụp trang 1 một đề thi khác tập trung vào SIMD, Shared vs Distributed Memory, Fine-grained parallelism, Latency, Scalability, UMA và Domain Decomposition.",
+        title: "Đề 3 — File HPC.1.png (Trang 1: Q1 – Q13, Song ngữ Anh – Việt)",
+        meta: "Ảnh chụp trang 1 một đề thi khác tập trung vào SIMD, Shared vs Distributed Memory, Fine-grained parallelism, Latency, Scalability, UMA và Domain Decomposition. Kèm bản dịch tiếng Việt từ On_tap_IT4130E_song_ngu.docx.",
         items: [
           {
             num: "Q1", type: "mcq",
             question: "Which of the following best describes a SIMD architecture?",
+            questionVi: "Kiến trúc SIMD được mô tả đúng nhất như thế nào?",
             options: {
               A: "Multiple processors executing the same instruction on different pieces of data.",
               B: "A single processor executing multiple instruction streams.",
               C: "Multiple processors each executing a different instruction stream on different data.",
               D: "A single processor executing a single instruction stream on a single data stream."
+            },
+            optionsVi: {
+              A: "Nhiều bộ xử lý thực hiện cùng lệnh trên các phần dữ liệu khác nhau.",
+              B: "Một bộ xử lý thực hiện nhiều luồng lệnh.",
+              C: "Nhiều bộ xử lý thực hiện các luồng lệnh khác nhau trên dữ liệu khác nhau.",
+              D: "Một bộ xử lý thực hiện một luồng lệnh trên một luồng dữ liệu."
             },
             answer: "A",
             explain: "SIMD (Single Instruction, Multiple Data): một luồng lệnh điều khiển nhiều bộ xử lý cùng thực thi trên nhiều mảnh dữ liệu khác nhau."
@@ -1616,35 +1698,56 @@ int main(int argc, char *argv[]) {
           {
             num: "Q2", type: "mcq",
             question: "What is a primary challenge in designing shared memory parallel programs?",
+            questionVi: "Thách thức chính khi thiết kế chương trình song song dùng bộ nhớ chia sẻ là gì?",
             options: {
               A: "Load balancing is impossible.",
               B: "Ensuring that processors do not interfere with each other when accessing shared data.",
               C: "Memory is not accessible by any other processor.",
               D: "Each processor must use message passing to communicate."
             },
+            optionsVi: {
+              A: "Không thể cân bằng tải.",
+              B: "Đảm bảo các bộ xử lý không can thiệp lẫn nhau khi truy cập dữ liệu chung.",
+              C: "Bộ nhớ không thể được bộ xử lý khác truy cập.",
+              D: "Mỗi bộ xử lý phải truyền thông điệp để giao tiếp."
+            },
             answer: "B",
-            explain: "Thách thức lớn nhất của Shared Memory là tránh xung đột dữ liệu (race condition) khi nhiều CPU cùng đọc/ghi vào vùng nhớ chung."
+            explain: "Thách thức lớn nhất của Shared Memory là cần đồng bộ hóa để tránh tranh chấp dữ liệu (race condition) khi nhiều CPU cùng đọc/ghi vào vùng nhớ chung."
           },
           {
             num: "Q3", type: "mcq",
             question: "What is a significant advantage of distributed memory systems compared to shared memory systems?",
+            questionVi: "Ưu điểm đáng kể của bộ nhớ phân tán so với bộ nhớ chia sẻ là gì?",
             options: {
               A: "Lower communication latency between processors",
               B: "Scalability to a very large number of processors",
               C: "Simplified data sharing using global variables",
               D: "No need for message passing between processors"
             },
+            optionsVi: {
+              A: "Độ trễ giao tiếp thấp hơn.",
+              B: "Khả năng mở rộng đến số lượng bộ xử lý rất lớn.",
+              C: "Chia sẻ dữ liệu đơn giản bằng biến toàn cục.",
+              D: "Không cần truyền thông điệp giữa các bộ xử lý."
+            },
             answer: "B",
-            explain: "Hệ thống bộ nhớ phân tán mở rộng dễ dàng lên quy mô cực lớn (cụm máy chủ/siêu máy tính) vì không bị giới hạn bởi bus bộ nhớ chung."
+            explain: "Hệ thống bộ nhớ phân tán có bộ nhớ riêng ở mỗi nút nên mở rộng lên quy mô cực lớn mà không bị giới hạn bởi bus bộ nhớ chung."
           },
           {
             num: "Q4", type: "mcq",
             question: "Synchronous communication operations refer to",
+            questionVi: "Các thao tác giao tiếp đồng bộ đề cập đến điều gì?",
             options: {
               A: "Involves only those tasks executing a communication operation",
               B: "It exists between program statements when the order of statement execution affects the results of the program.",
               C: "It refers to the practice of distributing work among tasks so that all tasks are kept busy all of the time. It can be considered as minimization of task idle time.",
               D: "None of the option"
+            },
+            optionsVi: {
+              A: "Chỉ liên quan các tác vụ đang thực hiện thao tác giao tiếp.",
+              B: "Tồn tại giữa các câu lệnh khi thứ tự thực thi ảnh hưởng kết quả.",
+              C: "Phân phối công việc để các tác vụ luôn bận, giảm thời gian nhàn rỗi.",
+              D: "Không có phương án đúng."
             },
             answer: "A",
             explain: "Theo định nghĩa của giáo trình LLNL: giao tiếp đồng bộ liên quan trực tiếp (và yêu cầu bắt tay đồng thời) giữa các tác vụ đang thực hiện lệnh truyền tin đó (B là Data dependence, C là Load balancing)."
@@ -1652,71 +1755,113 @@ int main(int argc, char *argv[]) {
           {
             num: "Q5", type: "mcq",
             question: "Which of the following best describes asynchronous communication in parallel programming?",
+            questionVi: "Mô tả đúng nhất về giao tiếp bất đồng bộ trong lập trình song song là gì?",
             options: {
               A: "The sending process waits until the receiving process acknowledges the message.",
               B: "The sending process proceeds with computation immediately after initiating communication.",
               C: "All processes are forced to synchronize before communication begins.",
               D: "Communication happens implicitly without programmer control."
             },
+            optionsVi: {
+              A: "Tiến trình gửi chờ bên nhận xác nhận.",
+              B: "Tiến trình gửi tiếp tục tính toán ngay sau khi khởi tạo giao tiếp.",
+              C: "Mọi tiến trình phải đồng bộ trước khi giao tiếp.",
+              D: "Giao tiếp diễn ra ngầm ngoài sự điều khiển của lập trình viên."
+            },
             answer: "B",
-            explain: "Giao tiếp bất đồng bộ (non-blocking) cho phép tiến trình gửi tiếp tục tính toán ngay sau khi khởi tạo tác vụ truyền dữ liệu."
+            explain: "Giao tiếp bất đồng bộ (non-blocking) cho phép tính toán chồng lấp với giao tiếp vì tiến trình gửi chạy tiếp ngay sau khi khởi tạo truyền tin."
           },
           {
             num: "Q6", type: "mcq",
             question: "Which of the following is an example of fine-grained parallelism?",
+            questionVi: "Ví dụ nào là song song hạt mịn (fine-grained)?",
             options: {
               A: "Each processor solves an entire independent simulation.",
               B: "Each processor handles a single element computation in a matrix multiply, synchronizing after every operation.",
               C: "Each server processes a different user request in a web server farm.",
               D: "Each processor processes a separate file in a batch processing system."
             },
+            optionsVi: {
+              A: "Mỗi bộ xử lý giải một mô phỏng độc lập.",
+              B: "Mỗi bộ xử lý tính một phần tử khi nhân ma trận, đồng bộ sau mỗi thao tác.",
+              C: "Mỗi máy chủ xử lý một yêu cầu người dùng khác nhau.",
+              D: "Mỗi bộ xử lý xử lý một tệp riêng trong hệ thống xử lý theo lô."
+            },
             answer: "B",
-            explain: "Song song mức mịn (fine-grained) có khối lượng tính toán rất nhỏ giữa các lần đồng bộ/truyền thông (tính từng phần tử rồi đồng bộ ngay)."
+            explain: "Song song mức mịn (fine-grained) có rất ít phép tính giữa các lần đồng bộ hoặc giao tiếp."
           },
           {
             num: "Q7", type: "mcq",
             question: "Parallel Overhead is",
+            questionVi: "Chi phí phụ trội song song (Parallel Overhead) là gì?",
             options: {
               A: "Observed speedup of a code which has been parallelized, defined as: wall-clock time of serial execution and wall-clock time of parallel execution",
               B: "The amount of time required to coordinate parallel tasks. It includes factors such as: Task start-up time, Synchronizations, Data communications.",
               C: "Refers to the hardware that comprises a given parallel system - having many processors",
               D: "None of the option"
             },
+            optionsVi: {
+              A: "Độ tăng tốc quan sát được, liên quan thời gian thực thi tuần tự và song song.",
+              B: "Thời gian cần để điều phối tác vụ song song, gồm khởi tạo, đồng bộ và truyền dữ liệu.",
+              C: "Phần cứng cấu thành hệ thống song song có nhiều bộ xử lý.",
+              D: "Không có phương án đúng."
+            },
             answer: "B",
-            explain: "Parallel Overhead là tổng thời gian điều phối tác vụ song song (khởi tạo, đồng bộ, truyền thông) không có trong chương trình tuần tự."
+            explain: "Parallel Overhead là chi phí thời gian bổ sung để tổ chức và phối hợp xử lý song song (khởi tạo, đồng bộ, truyền thông)."
           },
           {
             num: "Q8", type: "mcq",
             question: "Latency is",
+            questionVi: "Độ trễ (Latency) là gì?",
             options: {
               A: "Partitioning in that the data associated with a problem is decompose.",
               B: "Partitioning in that, the focus is on the computation that is to be performed rather than on the data manipulated by the computation.",
               C: "It is the time it takes to send a minimal (0 byte) message from one point to other point",
               D: "None of the option"
             },
+            optionsVi: {
+              A: "Phân chia dữ liệu của bài toán.",
+              B: "Phân chia theo phép tính thay vì dữ liệu.",
+              C: "Thời gian gửi một thông điệp tối thiểu (0 byte) từ điểm này tới điểm khác.",
+              D: "Không có phương án đúng."
+            },
             answer: "C",
-            explain: "Latency (độ trễ mạng/truyền thông) là thời gian để gửi một thông điệp tối thiểu (0 byte) từ điểm A tới điểm B."
+            explain: "Latency là chi phí thời gian cơ bản để gửi một thông điệp tối thiểu (0 byte) từ điểm A tới điểm B."
           },
           {
             num: "Q9", type: "mcq",
             question: 'What does it mean if a parallel program has "poor scalability"?',
+            questionVi: "Chương trình song song có khả năng mở rộng kém nghĩa là gì?",
             options: {
               A: "Its performance improves almost linearly with more processors.",
               B: "Adding more processors results in little or no performance gain.",
               C: "The program runs slower with more processors.",
               D: "The program does not use parallelism at all."
             },
+            optionsVi: {
+              A: "Hiệu năng tăng gần tuyến tính khi thêm bộ xử lý.",
+              B: "Thêm bộ xử lý nhưng hiệu năng tăng ít hoặc không tăng.",
+              C: "Chương trình chạy chậm hơn khi thêm bộ xử lý.",
+              D: "Chương trình hoàn toàn không dùng song song."
+            },
             answer: "B",
-            explain: "Khả năng mở rộng kém (poor scalability) nghĩa là tăng số lượng bộ xử lý nhưng tốc độ thực thi tăng rất ít hoặc không tăng."
+            explain: "Khả năng mở rộng kém (poor scalability) nghĩa là tăng tài nguyên tính toán nhưng không đạt mức cải thiện hiệu năng tương xứng."
           },
           {
             num: "Q10", type: "mcq",
             question: "Which of the following is a characteristic of a UMA system?",
+            questionVi: "Đặc điểm của hệ thống UMA là gì?",
             options: {
               A: "Memory access time depends on the processor's location.",
               B: "Each processor has private memory, inaccessible to others.",
               C: "All processors have the same latency when accessing any memory location.",
               D: "Processors communicate using message passing."
+            },
+            optionsVi: {
+              A: "Thời gian truy cập phụ thuộc vị trí bộ xử lý.",
+              B: "Mỗi bộ xử lý có bộ nhớ riêng mà bên khác không truy cập được.",
+              C: "Mọi bộ xử lý có cùng độ trễ khi truy cập bất kỳ vị trí bộ nhớ nào.",
+              D: "Các bộ xử lý giao tiếp bằng truyền thông điệp."
             },
             answer: "C",
             explain: "UMA (Uniform Memory Access): mọi bộ xử lý có độ trễ truy cập như nhau đối với mọi vị trí trong bộ nhớ dùng chung."
@@ -1724,84 +1869,133 @@ int main(int argc, char *argv[]) {
           {
             num: "Q11", type: "mcq",
             question: "Which of the following describes a dependency between two tasks?",
+            questionVi: "Mô tả nào thể hiện sự phụ thuộc giữa hai tác vụ?",
             options: {
               A: "Both tasks can execute simultaneously without issues.",
               B: "One task produces data that the other task needs to start.",
               C: "Both tasks operate on completely separate data.",
               D: "Tasks are unrelated and have no communication."
             },
+            optionsVi: {
+              A: "Hai tác vụ có thể chạy đồng thời không vấn đề.",
+              B: "Một tác vụ tạo dữ liệu mà tác vụ kia cần để bắt đầu.",
+              C: "Hai tác vụ xử lý dữ liệu hoàn toàn riêng biệt.",
+              D: "Hai tác vụ không liên quan và không giao tiếp."
+            },
             answer: "B",
-            explain: "Phụ thuộc dữ liệu xảy ra khi tác vụ sau cần dữ liệu do tác vụ trước tạo ra nên không thể chạy trước khi tác vụ kia hoàn tất."
+            explain: "Phụ thuộc dữ liệu xảy ra khi tác vụ sau cần kết quả do tác vụ trước tạo ra để bắt đầu."
           },
           {
             num: "Q12", type: "mcq",
             question: "Why might the message passing model outperform shared memory for large-scale clusters?",
+            questionVi: "Vì sao mô hình truyền thông điệp có thể hiệu quả hơn bộ nhớ chia sẻ trong cụm máy quy mô lớn?",
             options: {
               A: "Because shared memory systems have unlimited scalability.",
               B: "Because message passing avoids memory bus contention.",
               C: "Because message passing requires less programmer effort.",
               D: "Because all processors can freely access any memory location in message passing systems."
             },
+            optionsVi: {
+              A: "Vì bộ nhớ chia sẻ mở rộng không giới hạn.",
+              B: "Vì truyền thông điệp tránh tranh chấp bus bộ nhớ chung.",
+              C: "Vì truyền thông điệp cần ít công sức lập trình hơn.",
+              D: "Vì mọi bộ xử lý có thể tự do truy cập mọi vị trí bộ nhớ."
+            },
             answer: "B",
-            explain: "Message passing tránh được tình trạng tranh chấp bus bộ nhớ (memory bus contention) vốn là nút thắt cổ chai của shared memory khi số CPU lớn."
+            explain: "Các nút sử dụng bộ nhớ riêng nên tránh được tình trạng tranh chấp bus bộ nhớ chung (memory bus contention) khi quy mô cụm máy lớn."
           },
           {
             num: "Q13", type: "mcq",
             question: "What is a key challenge of domain decomposition in parallel computing? (Ảnh bị cắt phương án D)",
+            questionVi: "Thách thức chính của phân rã miền trong tính toán song song là gì?",
             options: {
               A: "Ensuring all subdomains have different programming languages",
               B: "Minimizing communication between subdomains while maintaining data consistency",
               C: "Using only shared memory architectures"
             },
+            optionsVi: {
+              A: "Đảm bảo mọi miền con dùng ngôn ngữ khác nhau.",
+              B: "Giảm giao tiếp giữa các miền con đồng thời duy trì nhất quán dữ liệu.",
+              C: "Chỉ dùng kiến trúc bộ nhớ chia sẻ."
+            },
             answer: "B",
-            explain: "Thách thức trọng tâm khi phân rã miền dữ liệu là giảm thiểu trao đổi dữ liệu biên giữa các miền con mà vẫn giữ đúng tính nhất quán dữ liệu."
+            explain: "Thách thức trọng tâm khi phân rã miền dữ liệu là cân đối giảm thiểu trao đổi dữ liệu biên giữa các miền con mà vẫn giữ đúng tính nhất quán dữ liệu."
           }
         ]
       },
       {
         id: "de4",
-        title: "Đề 4 — Đề thi cuối kỳ 20222 (IT4130E) &amp; các mảnh OpenMP / CUDA / MPI",
-        meta: "Gồm ảnh Image (2), Image (3), Image (4), Image (1), Image.jpg và các bản nén 2aOboRENo*. Một số câu (Q17 C–D, Q18–Q22) không có trong ảnh chụp old-exam.",
+        title: "Đề 4 — Đề thi cuối kỳ 20222 (IT4130E) &amp; Bổ sung từ 2 file DOCX",
+        meta: "Gồm ảnh Image (2), Image (3), Image (4), Image (1), Image.jpg (và bản nén 2aOboRENo*), ĐÃ BỔ SUNG Q18–Q21, bản dịch song ngữ Anh–Việt, bản CUDA 5 chỗ trống (256 threads/block) và lời giải MPI_Send/MPI_Recv từ HPC_Tong_hop_Tieng_Viet.docx & On_tap_IT4130E_song_ngu.docx.",
         items: [
           {
             num: "Q1", type: "mcq",
             question: "Which of the following is not type of Flynn's lassification [classification] of computer?",
+            questionVi: "Loại nào không thuộc phân loại máy tính của Flynn?",
             options: { A: "SISD", B: "SIDD", C: "MISD", D: "MIMD" },
+            optionsVi: {
+              A: "Một lệnh, một dữ liệu.",
+              B: "SIDD (không phải loại chuẩn).",
+              C: "Nhiều lệnh, một dữ liệu.",
+              D: "Nhiều lệnh, nhiều dữ liệu."
+            },
             answer: "B",
             explain: "4 loại của Flynn là SISD, SIMD, MISD, MIMD. 'SIDD' là đáp án sai (gõ sai từ SIMD)."
           },
           {
             num: "Q2", type: "mcq",
             question: "In shared Memory",
+            questionVi: "Trong bộ nhớ chia sẻ (Shared Memory), phát biểu nào đúng?",
             options: {
               A: "Changes in a memory location effected by one processor do not affect all other processors.",
               B: "Changes in a memory location effected by one processor are visible to all other processors",
               C: "Changes in a memory location effected by one processor are randomly visible to all other processors.",
               D: "None of these"
             },
+            optionsVi: {
+              A: "Thay đổi tại một vị trí bộ nhớ bởi một bộ xử lý không ảnh hưởng các bộ xử lý khác.",
+              B: "Thay đổi bởi một bộ xử lý có thể được mọi bộ xử lý khác nhìn thấy.",
+              C: "Thay đổi được các bộ xử lý khác nhìn thấy ngẫu nhiên.",
+              D: "Không có phương án đúng."
+            },
             answer: "B",
-            explain: "Mọi CPU dùng chung không gian địa chỉ nên thay đổi từ một bộ xử lý sẽ hiển thị với các bộ xử lý khác."
+            explain: "Mọi CPU dùng chung không gian địa chỉ nên thay đổi từ một bộ xử lý sẽ hiển thị với các bộ xử lý khác (cần đồng bộ thích hợp)."
           },
           {
             num: "Q3", type: "mcq",
             question: "In distributed Memory",
+            questionVi: "Trong bộ nhớ phân tán (Distributed Memory), phát biểu nào đúng?",
             options: {
               A: "A computer architecture where all processors have direct access to common physical memory",
               B: "It refers to network based memory access for physical memory that is not common",
               C: "Parallel tasks typically need to exchange dat(A) There are several ways this can be accomplished, such as through, a shared memory bus or over a network, however the actual event of data exchange is commonly referred to as communications regardless of the method employ",
               D: "None of these"
             },
-            answer: "C",
-            explain: "Trích nguyên văn định nghĩa trong slide LLNL cho Distributed Memory: các tác vụ song song phải trao đổi dữ liệu (communications)."
+            optionsVi: {
+              A: "Kiến trúc mọi bộ xử lý truy cập trực tiếp bộ nhớ vật lý chung.",
+              B: "Truy cập bộ nhớ dựa trên mạng đối với bộ nhớ vật lý không dùng chung.",
+              C: "Các tác vụ song song thường cần trao đổi dữ liệu qua bus bộ nhớ chung hoặc mạng và việc trao đổi gọi là giao tiếp.",
+              D: "Không có phương án đúng."
+            },
+            answer: "B",
+            note: "Hai tài liệu .docx thống nhất chọn B vì B mô tả đúng đặc trưng 'bộ nhớ vật lý không dùng chung và truy cập qua mạng' của Distributed Memory (còn ý C thực chất là định nghĩa chung của 'Communications', dù trong một số barem cũ có lúc chọn C).",
+            explain: "Mỗi nút có bộ nhớ vật lý riêng (không dùng chung), việc truy cập/trao đổi dữ liệu giữa các nút thực hiện thông qua mạng."
           },
           {
             num: "Q4", type: "mcq",
             question: "Synchronous communication operations referred to?",
+            questionVi: "Các thao tác truyền thông đồng bộ đề cập đến điều gì?",
             options: {
               A: "Involves only those tasks executing a communication operation",
               B: "It exists between program statements when the order of statement execution affects the results of the program.",
               C: "It refers to the practice of distributing work among tasks so that all tasks are kept busy all of the time. It can be considered as minimization of task idle time.",
               D: "None of these"
+            },
+            optionsVi: {
+              A: "Chỉ liên quan đến các tác vụ đang thực hiện thao tác truyền thông.",
+              B: "Tồn tại giữa các câu lệnh khi thứ tự thực hiện ảnh hưởng kết quả chương trình.",
+              C: "Phân phối công việc để các tác vụ luôn bận, giảm thời gian nhàn rỗi.",
+              D: "Không có phương án đúng."
             },
             answer: "A",
             explain: "Theo định nghĩa LLNL, giao tiếp đồng bộ liên quan trực tiếp đến đúng các tác vụ đang thực thi thao tác truyền nhận đó (cùng bắt tay thực hiện)."
@@ -1809,35 +2003,56 @@ int main(int argc, char *argv[]) {
           {
             num: "Q5", type: "mcq",
             question: "Granularity is?",
+            questionVi: "Độ hạt (Granularity) là gì?",
             options: {
               A: "In parallel computing, it is a qualitative measure of the ratio of computation to communication",
               B: "Here relatively small amounts of computational work are done between communication events",
               C: "Relatively large amounts of computational work are done between communication / synchronization events",
               D: "None of these"
             },
+            optionsVi: {
+              A: "Trong tính toán song song, là thước đo định tính tỷ lệ tính toán so với giao tiếp.",
+              B: "Lượng tính toán tương đối nhỏ giữa các lần giao tiếp.",
+              C: "Lượng tính toán tương đối lớn giữa các lần giao tiếp hoặc đồng bộ.",
+              D: "Không có phương án đúng."
+            },
             answer: "A",
-            explain: "Granularity là thước đo định tính tỷ lệ giữa khối lượng tính toán và khối lượng truyền thông (B là Fine-grain, C là Coarse-grain)."
+            explain: "Granularity là thước đo định tính tỷ lệ giữa khối lượng tính toán và khối lượng truyền thông (B là hạt mịn, C là hạt thô)."
           },
           {
             num: "Q6", type: "mcq",
             question: "Parallel Overhead is?",
+            questionVi: "Chi phí phụ trội của xử lý song song (Parallel Overhead) là gì?",
             options: {
               A: "Observed speedup of a code which has been parallelized, defined as: wall-clock time of serial execution and wall-clock time of parallel execution",
               B: "The amount of time required to coordinate parallel tasks. It includes factors such as: Task start-up time, Synchronizations, Data communications.",
               C: "Refers to the hardware that comprises a given parallel system - having many processors",
               D: "None of these"
             },
+            optionsVi: {
+              A: "Mức tăng tốc quan sát được từ thời gian chạy tuần tự và song song.",
+              B: "Thời gian cần để phối hợp các tác vụ song song, gồm khởi tạo tác vụ, đồng bộ và truyền dữ liệu.",
+              C: "Phần cứng tạo nên hệ thống song song có nhiều bộ xử lý.",
+              D: "Không có phương án đúng."
+            },
             answer: "B",
-            explain: "Parallel Overhead là thời gian điều phối các tác vụ song song (khởi tạo, đồng bộ, truyền thông)."
+            explain: "Parallel Overhead là thời gian điều phối các tác vụ song song (khởi tạo, đồng bộ, truyền thông) ngoài tính toán hữu ích."
           },
           {
             num: "Q7", type: "mcq",
             question: "Scalability refers to a parallel system's (hardware and/or software) ability",
+            questionVi: "Khả năng mở rộng (Scalability) là khả năng nào của hệ thống song song?",
             options: {
               A: "To demonstrate a proportionate increase in parallel speedup with the removal of some processors",
               B: "To demonstrate a proportionate increase in parallel speedup with the addition of more processors",
               C: "To demonstrate a proportionate decrease in parallel speedup with the addition of more processors",
               D: "None of these"
+            },
+            optionsVi: {
+              A: "Tăng tốc tương ứng khi bỏ bớt bộ xử lý.",
+              B: "Tăng tốc tương ứng khi thêm bộ xử lý.",
+              C: "Giảm tốc tương ứng khi thêm bộ xử lý.",
+              D: "Không có phương án đúng."
             },
             answer: "B",
             explain: "Tính khả mở (Scalability) là khả năng tăng tốc tương xứng khi bổ sung thêm nhiều bộ xử lý."
@@ -1845,66 +2060,117 @@ int main(int argc, char *argv[]) {
           {
             num: "Q8", type: "mcq",
             question: "Non-Uniform Memory Access (NUMA) is?",
+            questionVi: "Truy cập bộ nhớ không đồng nhất (NUMA) là gì?",
             options: {
               A: "Here all processors have equal access and access times to memory",
               B: "Here if one processor updates a location in shared memory, all the other processors know about the update.",
               C: "Here one SMP can directly access memory of another SMP and not all processors have equal access time to all memories",
               D: "None of these"
             },
+            optionsVi: {
+              A: "Mọi bộ xử lý có quyền và thời gian truy cập bộ nhớ như nhau.",
+              B: "Nếu một bộ xử lý cập nhật bộ nhớ chung, các bộ xử lý khác biết cập nhật.",
+              C: "Một SMP có thể truy cập bộ nhớ SMP khác, thời gian truy cập các vùng bộ nhớ không đồng nhất.",
+              D: "Không có phương án đúng."
+            },
             answer: "C",
-            explain: "NUMA kết nối nhiều SMP; mỗi CPU truy cập bộ nhớ của SMP khác được nhưng thời gian truy cập không đồng đều."
+            explain: "NUMA kết nối nhiều SMP; truy cập bộ nhớ cục bộ nhanh hơn bộ nhớ ở nút khác."
           },
           {
             num: "Q9", type: "mcq",
             question: "Task dependency graph is?",
+            questionVi: "Đồ thị phụ thuộc tác vụ (Task Dependency Graph) thuộc loại nào?",
             options: { A: "directed", B: "undirected", C: "acyclic directed", D: "acyclic undirected" },
+            optionsVi: {
+              A: "Có hướng.",
+              B: "Vô hướng.",
+              C: "Có hướng không chu trình (DAG).",
+              D: "Vô hướng không chu trình."
+            },
             answer: "C",
             explain: "Đồ thị phụ thuộc tác vụ là đồ thị có hướng không chu trình (DAG - Directed Acyclic Graph)."
           },
           {
             num: "Q10", type: "mcq",
             question: "In the threads model of parallel programming",
+            questionVi: "Trong mô hình luồng (Threads) của lập trình song song, phát biểu nào đúng?",
             options: {
               A: "A single process can have multiple, concurrent execution paths.",
               B: "A single process can have single, concurrent execution paths.",
               C: "A multiple process can have single concurrent execution paths.",
               D: "None of these"
             },
+            optionsVi: {
+              A: "Một tiến trình có thể có nhiều đường thực thi đồng thời.",
+              B: "Một tiến trình có thể có một đường thực thi đồng thời.",
+              C: "Nhiều tiến trình có thể có một đường thực thi đồng thời.",
+              D: "Không có phương án đúng."
+            },
             answer: "A",
-            explain: "Mô hình đa luồng cho phép một tiến trình duy nhất có nhiều luồng thực thi đồng thời."
+            explain: "Mô hình đa luồng cho phép một tiến trình duy nhất có nhiều luồng thực thi đồng thời và chia sẻ tài nguyên."
           },
           {
             num: "Q11", type: "mcq",
-            question: "Data dependence is? (Ảnh Image (3) chỉ chụp tới phương án B, các phương án C, D bị cắt)",
+            question: "Data dependence is? (Ảnh Image (3) chỉ chụp tới phương án B; đủ 4 ý theo DOCX)",
+            questionVi: "Phụ thuộc dữ liệu (Data Dependence) là gì?",
             options: {
               A: "Involves only those tasks executing a communication operation",
-              B: "It exists between program statements when the order of statement execution affects the results of the program."
+              B: "It exists between program statements when the order of statement execution affects the results of the program.",
+              C: "It refers to the practice of distributing work among tasks so that all tasks are kept busy all of the time.",
+              D: "None of these"
+            },
+            optionsVi: {
+              A: "Chỉ liên quan tác vụ đang giao tiếp.",
+              B: "Tồn tại giữa các câu lệnh khi thứ tự thực thi ảnh hưởng kết quả chương trình.",
+              C: "Phân phối công việc để giảm thời gian nhàn rỗi.",
+              D: "Không có phương án đúng."
             },
             answer: "B",
-            explain: "Phụ thuộc dữ liệu xảy ra khi thứ tự thực thi các câu lệnh làm thay đổi kết quả của chương trình."
+            explain: "Phụ thuộc dữ liệu xảy ra khi thứ tự thực thi các câu lệnh làm thay đổi kết quả (ví dụ lệnh đọc phải đợi lệnh ghi xong)."
           },
           {
             num: "Q12", type: "mcq",
             question: "Which of followings is an example of domain decomposition?",
+            questionVi: "Phương án nào là ví dụ về phân rã miền dữ liệu (Domain Decomposition)?",
             options: { A: "Matrix multiplication", B: "merge sort", C: "quick sorth", D: "15 puzzal" },
+            optionsVi: {
+              A: "Nhân ma trận.",
+              B: "Sắp xếp trộn (Merge Sort).",
+              C: "Sắp xếp nhanh (Quick Sort).",
+              D: "Trò chơi xếp hình 15 ô."
+            },
             answer: "A",
-            explain: "Nhân ma trận là ví dụ kinh điển của phân rã miền dữ liệu (chia ma trận thành các dải hàng/cột hoặc block con)."
+            explain: "Nhân ma trận là ví dụ kinh điển của phân rã miền dữ liệu (chia ma trận thành các hàng, cột hoặc khối)."
           },
           {
             num: "Q13", type: "mcq",
             question: "In designing a parallel program, one has to break the problem into discreet chunks of work that can be distributed to multiple tasks. This is known as",
+            questionVi: "Khi thiết kế chương trình song song, việc chia bài toán thành các phần việc riêng để phân phối cho nhiều tác vụ được gọi là gì?",
             options: { A: "Decomposition", B: "Splitting", C: "Compounding", D: "Computing" },
+            optionsVi: {
+              A: "Phân rã (Decomposition).",
+              B: "Chia tách (Splitting).",
+              C: "Kết hợp (Compounding).",
+              D: "Tính toán (Computing)."
+            },
             answer: "A",
             explain: "Chia nhỏ bài toán thành các phần việc để phân phối gọi là Decomposition."
           },
           {
             num: "Q14", type: "mcq",
             question: "Functional Decomposition is?",
+            questionVi: "Phân rã chức năng (Functional Decomposition) là gì?",
             options: {
               A: "Partitioning in that the data associated with a problem is decompose(D) Each parallel task then works on a portion of the dat(A)",
               B: "Partitioning in that, the focus is on the computation that is to be performed rather than on the data manipulated by the computation. The problem is decomposed according to the work that must be done. Each task then performs a portion of the overall work.",
               C: "It is the time it takes to send a minimal (0 byte) message from point A to point (B)",
               D: "None of these"
+            },
+            optionsVi: {
+              A: "Phân chia dữ liệu, mỗi tác vụ xử lý một phần dữ liệu.",
+              B: "Phân chia theo công việc tính toán cần thực hiện thay vì dữ liệu, mỗi tác vụ thực hiện một phần công việc tổng thể.",
+              C: "Thời gian gửi thông điệp tối thiểu (0 byte) từ A tới B.",
+              D: "Không có phương án đúng."
             },
             answer: "B",
             explain: "Functional Decomposition phân rã dựa trên công việc/chức năng tính toán cần thực hiện thay vì dữ liệu (A là Domain Decomposition, C là Latency)."
@@ -1912,51 +2178,145 @@ int main(int argc, char *argv[]) {
           {
             num: "Q15", type: "mcq",
             question: "Which value has the speedup of a parallel program that achieves an efficiency of 75% on 32 processors?",
+            questionVi: "Chương trình song song đạt hiệu suất 75% trên 32 bộ xử lý có hệ số tăng tốc bằng bao nhiêu?",
             options: { A: "18", B: "24", C: "16", D: "20" },
+            optionsVi: { A: "18", B: "24", C: "16", D: "20" },
             answer: "B",
-            explain: "Speedup = Efficiency × P = 0.75 × 32 = 24."
+            explain: "E = S / P ⇒ Speedup S = E × P = 0.75 × 32 = 24."
           },
           {
             num: "Q16", type: "mcq",
             question: "The type of parallelism supported by GPU-CUDA is best described as",
+            questionVi: "Kiểu song song được GPU-CUDA hỗ trợ được mô tả đúng nhất bằng phương án nào?",
             options: {
               A: "MISD (Multiple instruction sinngle data)",
               B: "MIMT (Multiple instruction multiple thread)",
               C: "SISD (Single instruction single data)",
               D: "MIMD (Multiple instruction mutiple data)"
             },
+            optionsVi: {
+              A: "MISD (nhiều lệnh, một dữ liệu).",
+              B: "MIMT (nhiều lệnh, nhiều luồng).",
+              C: "SISD (một lệnh, một dữ liệu).",
+              D: "MIMD (nhiều lệnh, nhiều dữ liệu)."
+            },
             answer: "D",
-            note: "Trong thực tế GPU CUDA dùng mô hình SIMT (Single Instruction, Multiple Threads), nhưng không có trong 4 đáp án in trên đề nên theo barem khóa 20222 chọn D (MIMD).",
-            explain: "Trong 4 lựa chọn cho sẵn của đề (không có SIMD/SIMT), D (MIMD) được dùng để chỉ khả năng nhiều luồng/SM chạy song song."
+            note: "Ghi chú quan trọng từ 2 file DOCX: Về mặt kỹ thuật chuẩn, CUDA dùng mô hình SIMT (Single Instruction, Multiple Threads) chứ không phải MIMT. Đề gốc có thể đã gõ nhầm SIMT thành MIMT ở B; tuy nhiên barem đề thi khóa cũ thường chấm D (MIMD). Cần hiểu đúng bản chất là SIMT để không nhớ sai tên thuật ngữ.",
+            explain: "Chuẩn của NVIDIA CUDA là SIMT (Single Instruction, Multiple Threads). Nếu xét 4 phương án in sẵn không có SIMT thì theo barem cũ thường chọn D (MIMD), hoặc chọn B nếu coi MIMT là lỗi đánh máy của SIMT."
           },
           {
             num: "Q17", type: "mcq",
-            question: "Within a parallel region, declared variables are by default __________. (Ảnh bị cắt phương án C, D; Q18–Q22 không có trong ảnh)",
+            question: "Within a parallel region, declared variables are by default __________. (Đủ 4 ý theo HPC_Tong_hop_Tieng_Viet.docx)",
+            questionVi: "Các biến được khai báo bên trong một vùng song song mặc định có thuộc tính gì?",
             options: {
               A: "Private",
               B: "Local",
-              C: "Public (khuyết trong ảnh)",
-              D: "Shared (khuyết trong ảnh)"
+              C: "Public",
+              D: "Shared"
+            },
+            optionsVi: {
+              A: "Private (riêng).",
+              B: "Local (cục bộ).",
+              C: "Public (công khai).",
+              D: "Shared (chia sẻ)."
+            },
+            answer: "A",
+            note: "Phân biệt rõ: Biến tự động khai báo BÊN TRONG khối #pragma omp parallel mặc định là Private (trừ biến static). Ngược lại, biến khai báo BÊN NGOÀI trước khi vào vùng song song mặc định là Shared.",
+            explain: "Câu hỏi ghi 'Within a parallel region, declared variables...' — trong OpenMP, biến tự động khai báo bên trong vùng song song mặc định là private cho từng luồng."
+          },
+          {
+            num: "Q18 (Bổ sung từ DOCX)", type: "mcq",
+            question: "Collective communication",
+            questionVi: "Truyền thông tập thể (Collective Communication) là gì?",
+            options: {
+              A: "It involves data sharing between more than two tasks, which are often specified as being members in a common group, or collective.",
+              B: "It involves two tasks with one task acting as the sender/producer of data, and the other acting as the receiver/consumer.",
+              C: "It allows tasks to transfer data independently from one another.",
+              D: "None of these"
+            },
+            optionsVi: {
+              A: "Chia sẻ dữ liệu giữa nhiều hơn hai tác vụ, thường là thành viên của một nhóm chung.",
+              B: "Liên quan đến hai tác vụ, một gửi/tạo dữ liệu, một nhận/tiêu thụ dữ liệu.",
+              C: "Cho phép các tác vụ truyền dữ liệu độc lập với nhau.",
+              D: "Không có phương án đúng."
+            },
+            answer: "A",
+            explain: "Truyền thông tập thể (Broadcast, Scatter, Gather, Reduce...) thực hiện trên một nhóm các tiến trình (như MPI_COMM_WORLD)."
+          },
+          {
+            num: "Q19 (Bổ sung từ DOCX)", type: "mcq",
+            question: "________ is an object that holds information about the received message, including, for example, its actual count",
+            questionVi: "________ là đối tượng lưu thông tin về thông điệp đã nhận, chẳng hạn số phần tử thực tế.",
+            options: { A: "buff", B: "count", C: "tag", D: "status" },
+            optionsVi: {
+              A: "buff (bộ đệm).",
+              B: "count (số lượng).",
+              C: "tag (nhãn).",
+              D: "status (trạng thái)."
             },
             answer: "D",
-            note: "Lưu ý kỹ: Biến đã khai báo TRƯỚC vùng parallel mặc định là Shared; nếu là biến khai báo BÊN TRONG khối lệnh của vùng parallel thì là Private/Local. Trong đề 20222 cũ (xem thêm trac_nghiem.md), câu này thường chọn Shared hoặc Local tùy theo ngữ cảnh 'declared before vs inside'.",
-            explain: "Trong OpenMP, biến khai báo bên trong thân khối #pragma omp parallel mặc định là private (cục bộ cho từng thread), còn biến có sẵn từ ngoài đi vào mặc định là shared."
+            explain: "MPI_Status lưu thông tin về nguồn (MPI_SOURCE), nhãn (MPI_TAG) và dữ liệu dùng để truy vấn số phần tử thực tế bằng MPI_Get_count()."
+          },
+          {
+            num: "Q20 (Bổ sung từ DOCX)", type: "mcq",
+            question: "In a CUDA program, calling a kernel is typically referred to as?",
+            questionVi: "Trong chương trình CUDA, việc gọi một kernel thường được gọi là gì?",
+            options: {
+              A: "Kernel invocation",
+              B: "Thread invocation",
+              C: "Block invocation",
+              D: "Grid invocation"
+            },
+            optionsVi: {
+              A: "Gọi kernel (Kernel invocation).",
+              B: "Gọi luồng (Thread invocation).",
+              C: "Gọi khối (Block invocation).",
+              D: "Gọi lưới (Grid invocation)."
+            },
+            answer: "A",
+            explain: "Thuật ngữ chuẩn để chỉ việc khởi chạy kernel từ host với cú pháp <<<grid, block>>> là Kernel invocation."
+          },
+          {
+            num: "Q21 (Bổ sung từ DOCX)", type: "mcq",
+            question: "If both export OMP_NUM_THREADS and omp_set_num_threads are used in a program, then the threads will be set to launch the parallel section in accordance with?",
+            questionVi: "Nếu đồng thời sử dụng biến môi trường OMP_NUM_THREADS và hàm omp_set_num_threads trong chương trình, số luồng được thiết lập theo yếu tố nào?",
+            options: {
+              A: "OMP_NUM_THREADS",
+              B: "Whichever sets minimum number of threads",
+              C: "Whichever sets maximum number of threads",
+              D: "omp_set_num_threads"
+            },
+            optionsVi: {
+              A: "OMP_NUM_THREADS.",
+              B: "Yếu tố thiết lập số luồng nhỏ nhất.",
+              C: "Yếu tố thiết lập số luồng lớn nhất.",
+              D: "omp_set_num_threads."
+            },
+            answer: "D",
+            explain: "Lời gọi hàm omp_set_num_threads() trong mã nguồn ghi đè giá trị khởi tạo từ biến môi trường OMP_NUM_THREADS (chỉ đứng sau mệnh đề num_threads(...) trực tiếp trên pragma)."
           },
           {
             num: "Q23", type: "mcq",
-            question: "Which of the following correctly describes a GPU kernel? (Ảnh Image (4).jpg)",
+            question: "Which of the following correctly describes a GPU kernel? (Ảnh Image (4).jpg / Câu 22 trong DOCX)",
+            questionVi: "Phương án nào mô tả đúng một GPU kernel?",
             options: {
               A: "A kernel is part of the GPU's internal micro-operating system, allowing it to act as in independent host",
               B: "A kernel may contain a mix of host and GPU code",
               C: "All thread blocks involved in the same computation use the same kernel",
               D: "All of the options are correct"
             },
+            optionsVi: {
+              A: "Kernel là một phần của hệ điều hành vi mô bên trong GPU, cho phép GPU hoạt động như một máy chủ độc lập.",
+              B: "Kernel có thể chứa hỗn hợp mã host và mã GPU.",
+              C: "Tất cả các khối luồng tham gia cùng một lần tính toán sử dụng cùng một kernel.",
+              D: "Tất cả phương án đều đúng."
+            },
             answer: "C",
             explain: "Một lần gọi kernel khởi chạy một grid gồm nhiều thread block cùng thực thi chung hàm kernel đó trên GPU."
           },
           {
-            num: "Ex1 (CUDA)", type: "code",
-            question: "Image (4).jpg & Image (1).jpg — Exercise 1 (2 điểm): CUDA tính đạo hàm bậc 1 với chữ ký CentralDifference(float *DF, float *F) và biến FXcpu, DFXcpu, FXgpu, DFXgpu.",
+            num: "Ex1a (CUDA - ThreadSize)", type: "code",
+            question: "Image (4).jpg & Image (1).jpg — Exercise 1 (2 điểm): CUDA tính đạo hàm bậc 1 với chữ ký CentralDifference(float *DF, float *F), dùng GridSize=2, BlockSize=8, ThreadSize=N/16 và biến FXcpu, DFXcpu, FXgpu, DFXgpu.",
             code: `#define N 1024
 #define GridSize 2
 #define BlockSize 8
@@ -1972,40 +2332,93 @@ __global__ void CentralDifference(float *DF, float *F) {
 }`,
             blanks: [
               {
-                label: "Code A",
+                label: "Code A (0.5 điểm)",
                 answer: "i = index * ThreadSize; i < (index + 1) * ThreadSize; i++",
-                explain: "Mỗi thread phụ trách ThreadSize = 64 phần tử."
+                explain: "Có 2 × 8 = 16 luồng, mỗi luồng xử lý ThreadSize = 64 phần tử liên tiếp."
               },
               {
-                label: "Code B",
+                label: "Code B (0.5 điểm)",
                 answer: "cudaMemcpy(FXgpu, FXcpu, N * sizeof(float), cudaMemcpyHostToDevice);",
-                explain: "Chép dữ liệu đầu vào FXcpu lên FXgpu."
+                explain: "Chép dữ liệu đầu vào FXcpu từ CPU sang FXgpu trên GPU."
               },
               {
-                label: "Code C",
+                label: "Code C (0.5 điểm)",
                 answer: "CentralDifference<<<dimGrid, dimBlock>>>(DFXgpu, FXgpu);",
                 explain: "Chú ý ở đề này DF đứng trước F trong định nghĩa CentralDifference(float *DF, float *F)."
               },
               {
-                label: "Code D",
+                label: "Code D (0.5 điểm)",
                 answer: "cudaMemcpy(DFXcpu, DFXgpu, N * sizeof(float), cudaMemcpyDeviceToHost);",
                 explain: "Chép kết quả DFXgpu từ GPU về DFXcpu trên CPU."
               }
             ]
           },
           {
-            num: "Ex2 (MPI - rank 1)", type: "code",
-            question: "Image (1).jpg & Image.jpg — Exercise 2 (2 điểm): Tất cả process gửi Ac (m = 5) về process 1, in A tại process 1 ra: 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4",
+            num: "Ex1b (CUDA - 5 chỗ trống DOCX)", type: "code",
+            question: "Bổ sung từ HPC_Tong_hop_Tieng_Viet.docx — Biến thể CUDA tính đạo hàm bậc 1 (5 chỗ trống A–E, dùng 1 thread/điểm với blocksize = 256).",
+            code: `#define X1 -10.0
+#define X2 10.0
+#define N 1024
+#define h ((X2-X1)/(N-1))
+
+__global__ void CentralDifference(float *DF, float *F) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= N) return;
+    if (i == 0 || i == N-1) DF[i] = 0;
+    else DF[i] = (F[i+1] - F[i-1])/(2*h);
+}
+int main() {
+    float *X, *FX, *DX, *DFX;
+    ...
+    // Code A: Cap phat bo nho GPU
+    // Code B: Sao chep dau vao CPU -> GPU
+    dim3 blocksize(256);
+    dim3 gridsize((N + blocksize.x - 1)/blocksize.x);
+    // Code C: Khoi chay kernel
+    // Code D: Sao chep ket qua GPU -> CPU
+    // Code E: Giai phong bo nho CPU va GPU
+}`,
             blanks: [
               {
-                label: "Code E (hoặc Code C trong Image.jpg) — Gửi Ac từ mọi process về process 1",
-                answer: "MPI_Gather(Ac, m, MPI_INT, A, m, MPI_INT, 1, MPI_COMM_WORLD);",
-                explain: "Tương tự Đề 2 Ex2 nhưng tham số root là 1 (thay vì 2)."
+                label: "Code A — Cấp phát bộ nhớ GPU (DX lưu đầu vào, DFX lưu đầu ra)",
+                answer: "cudaMalloc((void**)&DX, N * sizeof(float));\ncudaMalloc((void**)&DFX, N * sizeof(float));",
+                explain: "Cấp phát 2 mảng float kích thước N trên device."
               },
               {
-                label: "Code F (hoặc Code D trong Image.jpg) — In A tại process 1",
-                answer: "if (rank == 1) {\n    for (i = 0; i < M; i++)\n        printf(\"%d \", *(A + i));\n    printf(\"\\n\");\n}",
-                explain: "Kiểm tra rank == 1 rồi in toàn bộ M phần tử của mảng A."
+                label: "Code B — Sao chép đầu vào CPU -> GPU",
+                answer: "cudaMemcpy(DX, FX, N * sizeof(float), cudaMemcpyHostToDevice);",
+                explain: "Chuyển giá trị hàm FX trên host sang DX trên GPU."
+              },
+              {
+                label: "Code C — Khởi chạy kernel (4 block × 256 thread)",
+                answer: "CentralDifference<<<gridsize, blocksize>>>(DFX, DX);",
+                explain: "Mỗi thread trong tổng 1024 threads xử lý 1 điểm dữ liệu."
+              },
+              {
+                label: "Code D — Sao chép kết quả GPU -> CPU",
+                answer: "cudaMemcpy(FX, DFX, N * sizeof(float), cudaMemcpyDeviceToHost);",
+                explain: "Đưa kết quả đạo hàm từ DFX về mảng FX trên CPU (theo bố cục biến của đề nguồn)."
+              },
+              {
+                label: "Code E — Giải phóng bộ nhớ CPU và GPU",
+                answer: "free(X); free(FX);\ncudaFree(DX); cudaFree(DFX);",
+                explain: "Giải phóng tài nguyên đã cấp phát trên cả Host và Device."
+              }
+            ]
+          },
+          {
+            num: "Ex2 (MPI - rank 1)", type: "code",
+            question: "Image (1).jpg, Image.jpg & HPC_Tong_hop_Tieng_Viet.docx — Exercise 2 (2 điểm): Tất cả process gửi Ac (m = 5) về process 1, in A tại process 1 ra: 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4",
+            blanks: [
+              {
+                label: "Cách 1 (Ngắn gọn với MPI_Gather) — Code E / Code F",
+                answer: "// Code E (hoặc C):\nMPI_Gather(Ac, m, MPI_INT, A, m, MPI_INT, 1, MPI_COMM_WORLD);\n\n// Code F (hoặc D):\nif (rank == 1) {\n    for (i = 0; i < M; i++)\n        printf(\"%d \", *(A + i));\n    printf(\"\\n\");\n}",
+                explain: "MPI_Gather thu 5 phần tử từ mỗi rank (kể cả rank 1) ghép nối tiếp vào mảng A tại rank 1."
+              },
+              {
+                label: "Cách 2 (Point-to-point MPI_Send / MPI_Recv theo HPC_Tong_hop_Tieng_Viet.docx)",
+                answer: "// Code E:\nif (rank != 1)\n    MPI_Send(Ac, m, MPI_INT, 1, 0, MPI_COMM_WORLD);\n\n// Code F:\nif (rank == 1) {\n    for (i = 0; i < m; i++) A[m + i] = Ac[i];\n    for (int src = 0; src < size; src++) {\n        if (src != 1)\n            MPI_Recv(A + src * m, m, MPI_INT, src, 0, MPI_COMM_WORLD, &status);\n    }\n    for (i = 0; i < M; i++) printf(\"%d \", A[i]);\n    printf(\"\\n\");\n}",
+                explain: "Lưu ý quan trọng từ DOCX: Rank 1 tự sao chép phần Ac của mình vào A + 1*m và chỉ MPI_Recv từ các src != 1; tránh để rank 1 tự MPI_Send cho chính nó vì dễ gây treo (deadlock)."
               }
             ]
           },
@@ -2041,12 +2454,14 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
     const statVisible = document.getElementById("stat-visible");
     const searchInput = document.getElementById("search-input");
     const typeToggleBtn = document.getElementById("type-toggle");
+    const viToggleBtn = document.getElementById("vi-toggle");
     const toggleAllBtn = document.getElementById("toggle-all-btn");
     const filterButtons = document.querySelectorAll("[data-filter-exam]");
 
     let activeExam = "all";
     let activeType = "all"; // all | mcq | code
     let searchQuery = "";
+    let showVi = true;
 
     function escapeHtml(text) {
       return text
@@ -2099,6 +2514,13 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
           title.textContent = item.question;
           card.appendChild(title);
 
+          if (item.questionVi) {
+            const titleVi = document.createElement("p");
+            titleVi.className = "q-title-vi";
+            titleVi.textContent = `Dịch: ${item.questionVi}`;
+            card.appendChild(titleVi);
+          }
+
           if (item.code) {
             const pre = document.createElement("pre");
             pre.setAttribute("role", "region");
@@ -2124,7 +2546,15 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
               if (isCorrect) {
                 btn.dataset.state = "correct";
               }
-              btn.innerHTML = `<span class="opt-key">${escapeHtml(key)}.</span><span>${escapeHtml(val)}</span>${isCorrect ? '<span class="opt-tag">✓ Đúng</span>' : ""}`;
+              const viText = item.optionsVi?.[key];
+              btn.innerHTML = `
+                <span class="opt-key">${escapeHtml(key)}.</span>
+                <span class="opt-text-wrap">
+                  <span>${escapeHtml(val)}</span>
+                  ${viText ? `<span class="opt-vi">${escapeHtml(viText)}</span>` : ""}
+                </span>
+                ${isCorrect ? '<span class="opt-tag">✓ Đúng</span>' : ""}
+              `;
               li.appendChild(btn);
               ul.appendChild(li);
             }
@@ -2185,7 +2615,7 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
           details.appendChild(inner);
           card.appendChild(details);
           card.dataset.searchText = (
-            `${exam.id} ${item.num} ${item.question} ${item.code ?? ""} ${JSON.stringify(item.options ?? {})} ${item.explain ?? ""} ${JSON.stringify(item.blanks ?? [])}`
+            `${exam.id} ${item.num} ${item.question} ${item.questionVi ?? ""} ${item.code ?? ""} ${JSON.stringify(item.options ?? {})} ${JSON.stringify(item.optionsVi ?? {})} ${item.explain ?? ""} ${JSON.stringify(item.blanks ?? [])}`
           ).toLowerCase();
 
           list.appendChild(card);
@@ -2252,6 +2682,13 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
       activeType = TYPE_ORDER[nextIdx];
       typeToggleBtn.textContent = TYPE_LABELS[activeType];
       applyFilters();
+    });
+
+    viToggleBtn.addEventListener("click", () => {
+      showVi = !showVi;
+      root.classList.toggle("hide-vi", !showVi);
+      viToggleBtn.setAttribute("aria-pressed", String(showVi));
+      viToggleBtn.textContent = showVi ? "Dịch Việt: Bật" : "Dịch Việt: Tắt";
     });
 
     // Search
