@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Tổng hợp Đề thi &amp; Đáp án IT5408 - Tính toán hiệu năng cao</title>
+  <style>
+    @layer reset, base, theme, components, utilities;
+
+    @layer reset {
+      :where(html, body, h1, h2, h3, p, ul, ol, pre, figure, blockquote) {
+        margin: 0;
+        padding: 0;
+      }
+      :where(html, body, main, header, nav, section, article, aside, footer, details, summary, div, form, input, button, pre, code) {
+        box-sizing: border-box;
+      }
+    }
+
+    @layer theme {
+      :root {
+        --bg-canvas-light: #f6f7fb;
+        --bg-canvas-dark: #0f141c;
+        --bg-surface-light: #ffffff;
+        --bg-surface-dark: #18202c;
+        --bg-subtle-light: #eef2f7;
+        --bg-subtle-dark: #222c3c;
+        --bg-code-light: #151b26;
+        --bg-code-dark: #0b0f16;
+
+        --text-primary-light: #161c26;
+        --text-primary-dark: #e8eef7;
+        --text-muted-light: #526075;
+        --text-muted-dark: #9ba8bd;
+
+        --border-light: #d6dde8;
+        --border-dark: #2c384b;
+
+        --accent-light: #1d4ed8;
+        --accent-dark: #60a5fa;
+        --accent-soft-light: #dbeafe;
+        --accent-soft-dark: #1e3a5f;
+
+        --ok-light: #15803d;
+        --ok-dark: #4ade80;
+        --ok-soft-light: #dcfce7;
+        --ok-soft-dark: #143322;
+
+        --warn-light: #b45309;
+        --warn-dark: #fbbf24;
+        --warn-soft-light: #fef3c7;
+        --warn-soft-dark: #3a2910;
+
+        --bad-light: #b91c1c;
+        --bad-dark: #f87171;
+        --bad-soft-light: #fee2e2;
+        --bad-soft-dark: #3b161a;
+
+        --bg-canvas: var(--bg-canvas-light);
+        --bg-surface: var(--bg-surface-light);
+        --bg-subtle: var(--bg-subtle-light);
+        --bg-code: var(--bg-code-light);
+        --text-primary: var(--text-primary-light);
+        --text-muted: var(--text-muted-light);
+        --border: var(--border-light);
+        --accent: var(--accent-light);
+        --accent-soft: var(--accent-soft-light);
+        --ok: var(--ok-light);
+        --ok-soft: var(--ok-soft-light);
+        --warn: var(--warn-light);
+        --warn-soft: var(--warn-soft-light);
+        --bad: var(--bad-light);
+        --bad-soft: var(--bad-soft-light);
+        --scrollbar-track: #e9edf4;
+        --scrollbar-thumb: #94a3b8;
+
+        @media (prefers-color-scheme: dark) {
+          --bg-canvas: var(--bg-canvas-dark);
+          --bg-surface: var(--bg-surface-dark);
+          --bg-subtle: var(--bg-subtle-dark);
+          --bg-code: var(--bg-code-dark);
+          --text-primary: var(--text-primary-dark);
+          --text-muted: var(--text-muted-dark);
+          --border: var(--border-dark);
+          --accent: var(--accent-dark);
+          --accent-soft: var(--accent-soft-dark);
+          --ok: var(--ok-dark);
+          --ok-soft: var(--ok-soft-dark);
+          --warn: var(--warn-dark);
+          --warn-soft: var(--warn-soft-dark);
+          --bad: var(--bad-dark);
+          --bad-soft: var(--bad-soft-dark);
+          --scrollbar-track: #18202c;
+          --scrollbar-thumb: #4b5c75;
+        }
+
+        @supports (color: light-dark(white, black)) {
+          --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+          --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+          --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+          --bg-code: light-dark(var(--bg-code-light), var(--bg-code-dark));
+          --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+          --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+          --ok: light-dark(var(--ok-light), var(--ok-dark));
+          --ok-soft: light-dark(var(--ok-soft-light), var(--ok-soft-dark));
+          --warn: light-dark(var(--warn-light), var(--warn-dark));
+          --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
+          --bad: light-dark(var(--bad-light), var(--bad-dark));
+          --bad-soft: light-dark(var(--bad-soft-light), var(--bad-soft-dark));
+          --scrollbar-track: light-dark(#e9edf4, #18202c);
+          --scrollbar-thumb: light-dark(#94a3b8, #4b5c75);
+        }
+
+        color-scheme: light dark;
+        accent-color: var(--accent);
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+        &:has(> head > meta[name="color-scheme"][content="dark"]) {
+          color-scheme: dark;
+        }
+        &:has(> head > meta[name="color-scheme"][content="light"]) {
+          color-scheme: light;
+        }
+      }
+
+      @supports not (scrollbar-color: auto) {
+        :root::-webkit-scrollbar { width: 10px; height: 10px; }
+        :root::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        :root::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+      }
+    }
+
+    @layer base {
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background: var(--bg-canvas);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-size: 0.9em;
+      }
+
+      :not(pre) > code {
+        background: var(--bg-subtle);
+        padding: 0.12em 0.38em;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+      }
+
+      pre {
+        background: var(--bg-code);
+        color: #e2e8f0;
+        padding: 0.95rem 1.1rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        border: 1px solid #283446;
+        color-scheme: dark;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+    }
+
+    @layer components {
+      .container {
+        max-inline-size: 1080px;
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+
+      .site-header {
+        background: var(--bg-surface);
+        border-block-end: 1px solid var(--border);
+        padding-block: 1.35rem;
+      }
+
+      .header-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+
+      .subtitle {
+        color: var(--text-muted);
+        margin-block-start: 0.35rem;
+        font-size: 0.95rem;
+      }
+
+      .stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block-start: 0.9rem;
+      }
+
+      .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .toolbar-wrap {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-block-end: 1px solid var(--border);
+        padding-block: 0.75rem;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        align-items: center;
+      }
+
+      .chip {
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .chip:hover:not(:disabled) {
+        background: var(--bg-subtle);
+      }
+
+      .chip[aria-pressed="true"] {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 650;
+      }
+
+      .action-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .search-input {
+        inline-size: min(260px, 60vw);
+        padding: 0.4rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 0.88rem;
+      }
+
+      .btn {
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .btn:hover:not(:disabled) {
+        background: var(--bg-subtle);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.08);
+        background: var(--accent);
+      }
+
+      /* Theme toggle: 2-state visibility driven by meta/media */
+      .theme-toggle .label-light { display: none; }
+      .theme-toggle .label-dark { display: inline; }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-light {
+          display: inline;
+        }
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-dark {
+          display: none;
+        }
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-light {
+        display: inline;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-dark {
+        display: none;
+      }
+
+      [command="--toggle-all"][aria-expanded="true"] .expand,
+      [command="--toggle-all"][aria-expanded="false"] .collapse {
+        display: none;
+      }
+
+      main {
+        padding-block: 1.5rem 3rem;
+        display: grid;
+        gap: 2rem;
+      }
+
+      .exam-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.9rem 1rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      .exam-nav a {
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        background: var(--bg-subtle);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .exam-nav a:hover {
+        background: var(--accent-soft);
+      }
+
+      .exam-section {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .section-header {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-inline-start: 4px solid var(--accent);
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+      }
+
+      .section-header h2 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+
+      .section-meta {
+        margin-block-start: 0.35rem;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+
+      .sub-heading {
+        font-size: 1.05rem;
+        color: var(--accent);
+        margin-block: 0.5rem 0.15rem;
+        padding-inline-start: 0.25rem;
+      }
+
+      .q-list {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .q-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .q-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .q-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        align-items: center;
+      }
+
+      .badge {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.15rem 0.55rem;
+        border-radius: 6px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+      }
+
+      .badge-mcq {
+        background: var(--accent-soft);
+        border-color: transparent;
+        color: var(--accent);
+      }
+
+      .badge-code {
+        background: var(--warn-soft);
+        border-color: transparent;
+        color: var(--warn);
+      }
+
+      .badge-warn {
+        background: var(--warn-soft);
+        color: var(--warn);
+        border-color: transparent;
+      }
+
+      .q-title {
+        font-size: 1rem;
+        font-weight: 650;
+        line-height: 1.45;
+      }
+
+      .options-list {
+        list-style: none;
+        display: grid;
+        gap: 0.38rem;
+      }
+
+      .opt-btn {
+        inline-size: 100%;
+        text-align: start;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-canvas);
+        cursor: pointer;
+        display: flex;
+        gap: 0.5rem;
+        align-items: baseline;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .opt-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .opt-btn[data-state="correct"] {
+        background: var(--ok-soft);
+        border-color: var(--ok);
+        color: var(--ok);
+        font-weight: 600;
+      }
+
+      .opt-btn[data-state="wrong"] {
+        background: var(--bad-soft);
+        border-color: var(--bad);
+        color: var(--bad);
+      }
+
+      .opt-tag {
+        margin-inline-start: auto;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--ok) 15%, transparent);
+        color: var(--ok);
+        flex-shrink: 0;
+      }
+
+      .opt-key {
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Accessible Details Accordion */
+      details.answer-box {
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--bg-subtle);
+      }
+
+      details.answer-box > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5ch;
+        padding: 0.5rem 0.8rem;
+        font-weight: 650;
+        font-size: 0.9rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      details.answer-box > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.answer-box > summary::before {
+        content: "";
+        inline-size: 0.55em;
+        block-size: 0.55em;
+        flex-shrink: 0;
+        border-inline-end: 2px solid currentColor;
+        border-block-end: 2px solid currentColor;
+        transform: rotate(-45deg);
+        margin-inline-end: 0.25rem;
+      }
+
+      details.answer-box[open] > summary::before {
+        transform: rotate(45deg);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        details.answer-box > summary::before {
+          transition: transform 0.2s ease;
+        }
+        details.answer-box::details-content {
+          transition: block-size, content-visibility, display;
+          transition-duration: 0.26s;
+          transition-timing-function: ease-in-out;
+          transition-behavior: allow-discrete;
+        }
+      }
+
+      details.answer-box::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      details.answer-box:not([open])::details-content {
+        block-size: 0;
+      }
+
+      .answer-inner {
+        padding: 0.2rem 0.85rem 0.85rem;
+        display: grid;
+        gap: 0.55rem;
+        font-size: 0.93rem;
+      }
+
+      .ans-line {
+        color: var(--ok);
+        font-weight: 700;
+      }
+
+      .explain-line {
+        color: var(--text-primary);
+      }
+
+      .note-box {
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        background: var(--warn-soft);
+        color: var(--warn);
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+
+      .code-blank-list {
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .code-blank-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.65rem 0.8rem;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .mapping-table-wrap {
+        overflow-x: auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      th, td {
+        padding: 0.6rem 0.8rem;
+        border-block-end: 1px solid var(--border);
+        text-align: start;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--bg-subtle);
+        font-weight: 700;
+      }
+
+      tr:last-child td {
+        border-block-end: none;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border);
+        border-radius: 12px;
+        color: var(--text-muted);
+      }
+
+      .site-footer {
+        border-block-start: 1px solid var(--border);
+        padding-block: 1.5rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+    }
+
+    @layer utilities {
+      .is-hidden {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      .toolbar-wrap, .exam-nav, .theme-toggle {
+        display: none !important;
+      }
+      details.answer-box::details-content {
+        block-size: auto !important;
+        content-visibility: visible !important;
+      }
+      .q-card, .section-header {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Tổng hợp Đề thi &amp; Đáp án IT5408 — Tính toán hiệu năng cao</h1>
+          <p class="subtitle">Trích xuất đầy đủ từ 24 file ảnh (21 ảnh duy nhất, 3 ảnh trùng lặp) trong thư mục <code>old-exam/</code>, kèm đáp án &amp; giải thích ngắn gọn.</p>
+        </div>
+        <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng hoặc tối">
+          <span class="label-dark">🌙 Giao diện tối</span>
+          <span class="label-light">☀️ Giao diện sáng</span>
+        </button>
+      </div>
+      <div class="stats-row" aria-label="Thống kê ngân hàng đề">
+        <span class="stat-pill">4 bộ đề thi</span>
+        <span class="stat-pill" id="stat-total">0 câu hỏi</span>
+        <span class="stat-pill" id="stat-visible">Đang hiển thị: 0</span>
+        <span class="stat-pill">Trắc nghiệm &amp; Điền code CUDA / MPI / OpenMP</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="container toolbar">
+      <div class="filter-group" role="group" aria-label="Lọc theo bộ đề">
+        <button type="button" class="chip" data-filter-exam="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="chip" data-filter-exam="de1" aria-pressed="false">Đề 1 (25 MCQ + 2 Code)</button>
+        <button type="button" class="chip" data-filter-exam="de2" aria-pressed="false">Đề 2 (25 MCQ + 2 Code)</button>
+        <button type="button" class="chip" data-filter-exam="de3" aria-pressed="false">Đề 3 (HPC.1)</button>
+        <button type="button" class="chip" data-filter-exam="de4" aria-pressed="false">Đề 4 (20222 + OpenMP)</button>
+      </div>
+
+      <div class="action-group">
+        <search class="search-box">
+          <label for="search-input" class="is-hidden">Tìm câu hỏi</label>
+          <input type="search" id="search-input" class="search-input" placeholder="Tìm từ khóa (MPI, CUDA, NUMA...)">
+        </search>
+        <button type="button" class="btn" data-filter-type="all" id="type-toggle">Loại: Tất cả</button>
+        <button type="button" class="btn btn-primary" id="toggle-all-btn" command="--toggle-all" aria-expanded="true">
+          <span class="expand">Mở tất cả đáp án</span>
+          <span class="collapse">Thu gọn đáp án</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="main-content">
+    <nav class="exam-nav" aria-label="Điều hướng nhanh">
+      <a href="#de1">Đề 1 (Derivative2 + Scatter)</a>
+      <a href="#de2">Đề 2 (MISD + CentralDiff + Gather)</a>
+      <a href="#de3">Đề 3 (HPC.1.png)</a>
+      <a href="#de4">Đề 4 (Cuối kỳ 20222 &amp; OpenMP)</a>
+      <a href="#image-mapping">Bảng đối chiếu file ảnh</a>
+    </nav>
+
+    <div id="questions-root"></div>
+    <p class="empty-state is-hidden" id="empty-state">Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</p>
+
+    <section class="exam-section" id="image-mapping" aria-labelledby="mapping-heading">
+      <div class="section-header">
+        <h2 id="mapping-heading">Bảng đối chiếu 24 file ảnh trong <code>old-exam/</code></h2>
+        <p class="section-meta">Đã kiểm tra mã băm MD5 để phát hiện chính xác các file trùng lặp và các ảnh chụp cận cảnh cùng một trang đề.</p>
+      </div>
+      <div class="mapping-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bộ đề</th>
+              <th>Tên file ảnh</th>
+              <th>Nội dung chứa trong ảnh</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Đề 1</td>
+              <td><code>1795866777394_..._ba9e35.jpg</code></td>
+              <td>Phần I: Q1 – Q13</td>
+              <td>Trang 1 đầy đủ (các file <code>...306</code>, <code>...333</code>, <code>...338</code> là ảnh chụp cận trang này)</td>
+            </tr>
+            <tr>
+              <td>Đề 1</td>
+              <td><code>1795866777398_..._c2484e.jpg</code></td>
+              <td>Phần I: Q14 – Q23 (ý A)</td>
+              <td>Trang 2 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 1</td>
+              <td><code>1795866777400_..._c81edf.jpg</code></td>
+              <td>Phần I: Q23–Q25 + Phần II Ex1 (CUDA <code>Derivative2</code>)</td>
+              <td>Trang 3 đầy đủ (<code>...327</code>, <code>...343</code> là ảnh cận; <code>...348</code> trùng MD5 với <code>...343</code>)</td>
+            </tr>
+            <tr>
+              <td>Đề 1</td>
+              <td><code>1795866777403_..._f6a8d5.jpg</code></td>
+              <td>Phần II Ex1 (tiếp: Code A–D) + Ex2 (MPI <code>M=20</code>, output <code>10 11 12 13 14</code>)</td>
+              <td>Trang 4 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 2</td>
+              <td><code>1795866867686_..._fd4bd3.jpg</code></td>
+              <td>Phần I: Q1 – Q14 (đề bài)</td>
+              <td>Trang 1 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 2</td>
+              <td><code>1795866867691_..._41040c.jpg</code></td>
+              <td>Phần I: Q14 (đáp án) – Q23 (ý A)</td>
+              <td>Trang 2 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 2</td>
+              <td><code>1795866867680_..._8a3e3e.jpg</code></td>
+              <td>Phần I: Q23–Q25 + Phần II Ex1 (CUDA <code>CentralDifference(F, DF)</code>)</td>
+              <td>Trang 3 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 2</td>
+              <td><code>1795866867670_..._7a4112.jpg</code></td>
+              <td>Phần II Ex1 (tiếp: <code>Fcpu/DFcpu</code>) + Ex2 (MPI gửi về process 2)</td>
+              <td>Trang 4 đầy đủ</td>
+            </tr>
+            <tr>
+              <td>Đề 3</td>
+              <td><code>HPC.1.png</code></td>
+              <td>Phần I: Q1 – Q13 (đề SIMD, Shared/Distributed Memory, UMA...)</td>
+              <td>Chỉ có ảnh trang 1 (ý D của Q13 bị khuất mép dưới)</td>
+            </tr>
+            <tr>
+              <td>Đề 4</td>
+              <td><code>Image (2).jpg</code>, <code>Image (3).jpg</code></td>
+              <td>Đề thi cuối kỳ 20222 (<code>IT4130E</code>): Q1 – Q17 (bị cắt phần cuối Q17–Q22)</td>
+              <td>Trùng khớp với bộ đề 20222 cũ</td>
+            </tr>
+            <tr>
+              <td>Đề 4</td>
+              <td><code>Image (4).jpg</code>, <code>Image (1).jpg</code></td>
+              <td>Q23 (GPU kernel) + Ex1 (CUDA <code>CentralDifference(DF, F)</code>) + Ex2 (MPI gửi về process 1)</td>
+              <td><code>2aOboRENoAOYp...</code> (trùng <code>...Tu7EV...</code>) là bản nén của <code>Image (4)</code>; <code>2aOboRENo8379...</code> (trùng <code>...Ttv4O...</code>) là bản nén của <code>Image (1)</code></td>
+            </tr>
+            <tr>
+              <td>Đề 4</td>
+              <td><code>Image.jpg</code></td>
+              <td>Phần OpenMP tính tích phân (Code B) + Ex2 MPI gửi về process 1</td>
+              <td>Phần trên của trang bị cắt, còn đoạn giữa vòng lặp OpenMP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    Tổng hợp phục vụ ôn tập môn IT5408 — High Performance Computing. Mẹo: Nhấn trực tiếp vào từng phương án trắc nghiệm để tự kiểm tra trước khi mở phần Đáp án &amp; Giải thích.
+  </footer>
+
+  <script>
+    const EXAM_DATA = [
+      {
+        id: "de1",
+        title: "Đề 1 — Bộ ảnh 1795866777xxx (25 câu Trắc nghiệm + 2 bài Fill Code)",
+        meta: "Gồm đầy đủ 4 trang: Q1–Q25, Exercise 1 (CUDA tính đạo hàm bậc 2 Derivative2) và Exercise 2 (MPI Scatter M = 20).",
+        items: [
+          {
+            num: "Q1", type: "mcq",
+            question: "Which of Flynn's classifications is rarely used in practice?",
+            options: { A: "SISD", B: "SIMD", C: "MISD", D: "MIMD", E: "Other option" },
+            answer: "C",
+            explain: "MISD (Multiple Instruction, Single Data — nhiều luồng lệnh cùng xử lý trên một luồng dữ liệu) hầu như không được sử dụng trong các kiến trúc máy tính thương mại phổ biến."
+          },
+          {
+            num: "Q2", type: "mcq",
+            question: "Shared Memory is",
+            options: {
+              A: "A computer architecture where all processors have direct access to common physical memory",
+              B: "It refers to network based memory access for physical memory that is not common.",
+              C: "Parallel tasks typically need to exchange.",
+              D: "None of the option"
+            },
+            answer: "A",
+            explain: "Trong kiến trúc Shared Memory, tất cả các bộ xử lý đều có quyền truy cập trực tiếp vào một không gian bộ nhớ vật lý dùng chung."
+          },
+          {
+            num: "Q3", type: "mcq",
+            question: "In Distributed Memory",
+            options: {
+              A: "Changes in a memory location effected by one processor do not affect all other processors.",
+              B: "Changes in a memory location effected by one processor are visible to all other processors",
+              C: "Changes in a memory location effected by one processor are randomly visible to all other processors.",
+              D: "None of the option"
+            },
+            answer: "A",
+            explain: "Mỗi bộ xử lý có bộ nhớ cục bộ riêng biệt, nên việc một CPU thay đổi ô nhớ của mình không tự động làm thay đổi hay hiển thị sang các CPU khác."
+          },
+          {
+            num: "Q4", type: "mcq",
+            question: "What is the main characteristic of synchronous communication in parallel programming?",
+            options: {
+              A: "Processes communicate without waiting for each other",
+              B: "Sending and receiving processes must synchronize during communication",
+              C: "Communication occurs via shared memory only",
+              D: "Communication is handled automatically by the compiler",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Truyền thông đồng bộ (blocking/synchronous) yêu cầu cả tiến trình gửi và nhận phải đồng bộ/bắt tay với nhau cho tới khi giao tiếp hoàn tất."
+          },
+          {
+            num: "Q5", type: "mcq",
+            question: "How does synchronous communication differ from asynchronous communication?",
+            options: {
+              A: "Synchronous communication requires both sender and receiver to synchronize, while asynchronous communication does not.",
+              B: "Asynchronous communication requires synchronization, while synchronous communication does not.",
+              C: "Both require synchronization at the same time.",
+              D: "Synchronous communication is used only in shared memory systems.",
+              E: "Other option"
+            },
+            answer: "A",
+            explain: "Truyền thông đồng bộ buộc bên gửi và nhận phải chờ nhau, còn truyền thông bất đồng bộ cho phép tiến trình tiếp tục chạy ngay sau khi phát lệnh truyền."
+          },
+          {
+            num: "Q6", type: "mcq",
+            question: "Which of the following is not a granularity type?",
+            options: {
+              A: "course grain",
+              B: "large grain",
+              C: "medium grain",
+              D: "fine grain",
+              E: "Other option"
+            },
+            answer: "B",
+            note: "Lưu ý lỗi chính tả trên đề: phương án A ghi 'course grain' thực chất là 'coarse grain'. Ba mức độ mịn chuẩn trong HPC là Fine-grain, Medium-grain và Coarse-grain (không có 'large grain').",
+            explain: "Theo phân loại chuẩn trong lập trình song song, độ mịn (granularity) gồm fine-grain, medium-grain và coarse-grain; 'large grain' không phải tên chuẩn."
+          },
+          {
+            num: "Q7", type: "mcq",
+            question: "Which of the following is a strategy to minimize parallel overhead?",
+            options: {
+              A: "Increase the number of synchronization points",
+              B: "Use fine-grained parallelism with many tiny tasks",
+              C: "Minimize inter-process communication and synchronization",
+              D: "Always use the maximum number of available cores",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "Chi phí phụ trợ (parallel overhead) sinh ra chủ yếu do truyền thông, đồng bộ và khởi tạo tác vụ; giảm truyền thông và đồng bộ sẽ giảm overhead."
+          },
+          {
+            num: "Q8", type: "mcq",
+            question: "Which of the following is a common technique to reduce parallel latency?",
+            options: {
+              A: "Increasing the size of synchronization barriers",
+              B: "Minimizing data dependencies and communication between tasks",
+              C: "Using more complex locking mechanisms",
+              D: "Adding more threads to the system without changing the program structure",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Giảm sự phụ thuộc dữ liệu và tần suất trao đổi thông điệp giữa các tác vụ giúp hạn chế thời gian chờ đợi (latency)."
+          },
+          {
+            num: "Q9", type: "mcq",
+            question: "Massively Parallel",
+            options: {
+              A: "Observed speedup of a code which has been parallelized, defined as: wall-clock time of serial execution and wall-clock time of parallel execution",
+              B: "The amount of time required to coordinate parallel tasks. It includes factors such as: Task start-up time, Synchronizations, Data communications.",
+              C: "Refers to the hardware that comprises a given parallel system - having many processors",
+              D: "None of the option"
+            },
+            answer: "C",
+            explain: "Theo tài liệu LLNL, Massively Parallel chỉ hệ thống phần cứng có rất nhiều bộ xử lý (A là định nghĩa Speedup, B là Parallel Overhead)."
+          },
+          {
+            num: "Q10", type: "mcq",
+            question: "Uniform Memory Access (UMA) referred to",
+            options: {
+              A: "Here all processors have equal access and access times to memory",
+              B: "Here if one processor updates a location in shared memory, all the other processors know about the update.",
+              C: "Here one SMP can directly access memory of another SMP and not all processors have equal access time to all memories",
+              D: "None of the option"
+            },
+            answer: "A",
+            explain: "Trong UMA, mọi bộ xử lý truy cập vào bất kỳ vùng nhớ chung nào với thời gian/độ trễ như nhau (B là Cache Coherent, C là NUMA)."
+          },
+          {
+            num: "Q11", type: "mcq",
+            question: "In task dependency graph, longest directed path between any pair of start and finish nodes is called as?",
+            options: {
+              A: "total work",
+              B: "critical path",
+              C: "task path",
+              D: "task length",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Đường đi có hướng dài nhất trong đồ thị phụ thuộc tác vụ gọi là đường găng (critical path), quyết định thời gian chạy song song ngắn nhất có thể."
+          },
+          {
+            num: "Q12", type: "mcq",
+            question: "Which of followings is not a parallel programming model?",
+            options: {
+              A: "data parallel model",
+              B: "graph parallel model",
+              C: "task model",
+              D: "message passing model",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Các mô hình lập trình song song kinh điển trong giáo trình gồm Data Parallel, Task Parallel (Task model), Shared Memory/Threads và Message Passing; 'graph parallel model' không nằm trong nhóm cơ bản này."
+          },
+          {
+            num: "Q13", type: "mcq",
+            question: "In designing a parallel program, one has to break the problem into discreet chunks of work that can be distributed to multiple tasks. This is known as",
+            options: {
+              A: "Decomposition",
+              B: "Load balancing",
+              C: "Distribution",
+              D: "Pipelining",
+              E: "Other option"
+            },
+            answer: "A",
+            explain: "Bước chia nhỏ bài toán thành các phần việc rời rạc để phân phối cho nhiều tác vụ được gọi là Phân rã (Decomposition / Partitioning)."
+          },
+          {
+            num: "Q14", type: "mcq",
+            question: "How does functional decomposition differ from data decomposition?",
+            options: {
+              A: "Functional decomposition splits data among processors; data decomposition splits functions among processors",
+              B: "Functional decomposition involves breaking the problem into tasks; data decomposition involves breaking the problem into chunks of data",
+              C: "Both decomposition techniques mean the same in parallel programming",
+              D: "Functional decomposition is used only in GPU programming",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Phân rã chức năng (functional) chia theo tác vụ/công việc cần làm, còn phân rã dữ liệu (data/domain) chia theo từng khối dữ liệu."
+          },
+          {
+            num: "Q15", type: "mcq",
+            question: "A parallel program runs in 40 seconds using 10 processors. The serial execution time is 320 seconds. What is the speedup?",
+            options: { A: "4", B: "8", C: "32", D: "10" },
+            answer: "B",
+            explain: "Speedup S = T_serial / T_parallel = 320 / 40 = 8."
+          },
+          {
+            num: "Q16", type: "mcq",
+            question: "If the number of threads is not explicitly set in OpenMP, how is the number of threads determined?",
+            options: {
+              A: "It always defaults to 2 threads",
+              B: "It is determined by the compiler only",
+              C: "It is set to the number of available CPU cores",
+              D: "It is assigned by default to 1",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "Khi không cấu hình qua biến môi trường hay omp_set_num_threads(), OpenMP mặc định tạo số luồng bằng số nhân/luồng CPU khả dụng của hệ thống."
+          },
+          {
+            num: "Q17", type: "mcq",
+            question: 'How many times "Parallel Processing" will get printed in the following code?',
+            code: `int main(void){
+    int i;
+    omp_set_num_threads(10);
+    #pragma omp parallel private(i) {
+        for (i = 0; i < 10; i++)
+            printf("Parallel Processing\\n");
+    }
+    return 0;
+}`,
+            options: { A: "0", B: "1000", C: "100", D: "10", E: "Other option" },
+            answer: "C",
+            explain: "Có 10 luồng được tạo ra; vì không dùng #pragma omp parallel for nên cả 10 luồng đều tự chạy hết vòng lặp 10 lần với biến i riêng (private) ⇒ 10 × 10 = 100 lần."
+          },
+          {
+            num: "Q18", type: "mcq",
+            question: "Which of the followings is the BEST description of Message Passing Interface (MPI)?",
+            note: "Trên tờ đề in thiếu chữ 'A.' trước dòng 'A specification of a shared memory library' (dòng này cũng sai vì MPI dùng cho distributed memory), làm nhãn đáp án bị đẩy xuống như dưới đây.",
+            options: {
+              A: "MPI uses objects called communicators and groups to define which collection of processes may communicate with each other",
+              B: "Only communicators and not groups are accessible to the programmer only by a \"handle\"",
+              C: "A communicator is an ordered set of processes",
+              D: "Other option"
+            },
+            answer: "A",
+            explain: "Đúng theo tài liệu chuẩn MPI: MPI dùng đối tượng communicator và group để xác định tập tiến trình có thể giao tiếp với nhau (như MPI_COMM_WORLD)."
+          },
+          {
+            num: "Q19", type: "mcq",
+            question: "Point-to-point communication refer to",
+            options: {
+              A: "It involves data sharing between more than two tasks, which are often specified as being members in a common group, or collective.",
+              B: "It involves two tasks with one task acting as the sender/producer of data, and the other acting as the receiver/consumer.",
+              C: "It allows tasks to transfer data independently from one another.",
+              D: "None of the option",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Giao tiếp điểm-tới-điểm (Point-to-point) diễn ra giữa đúng 2 tác vụ: một bên gửi (MPI_Send) và một bên nhận (MPI_Recv)."
+          },
+          {
+            num: "Q20", type: "mcq",
+            question: "What is the final value of sum on process 0 after this code runs with 4 processes?",
+            code: `#include <mpi.h>
+#include <stdio.h>
+
+int main(int argc, char** argv) {
+    int rank, sum;
+    int data;
+    MPI_Init(&argc, &argv);
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+
+    data = rank + 1; // data = 1,2,3,4 for ranks 0,1,2,3
+    MPI_Reduce(&data, &sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);
+
+    if(rank == 0)
+        printf("Total Sum: %d\\n", sum);
+
+    MPI_Finalize();
+    return 0;
+}`,
+            options: { A: "Total Sum: 10", B: "Total Sum: 4", C: "Total Sum: 0", D: "Compilation error", E: "Other option" },
+            answer: "A",
+            explain: "MPI_Reduce với phép toán MPI_SUM gom tổng giá trị data của 4 tiến trình (1 + 2 + 3 + 4 = 10) về biến sum tại tiến trình gốc rank 0."
+          },
+          {
+            num: "Q21", type: "mcq",
+            question: "Which of followings correctly describes a CUDA kernel?",
+            options: {
+              A: "A kernel may contain a mix of host and GPU code",
+              B: "Kernel contains only host code",
+              C: "Kernel contains only device code",
+              D: "Kernel can be executed on CPU or GPU",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "CUDA kernel (khai báo với __global__) chỉ chứa mã chạy trên thiết bị GPU (device code), được gọi từ host nhưng thực thi trên GPU."
+          },
+          {
+            num: "Q22", type: "mcq",
+            question: "How many total blocks are launched in this CUDA program?",
+            code: `__global__ void printBlockIDs() {
+    printf("Block %d, Thread %d\\n", blockIdx.x, threadIdx.x);
+}
+
+int main() {
+    printBlockIDs<<<2, 3>>>();
+    cudaDeviceSynchronize();
+    return 0;
+}`,
+            options: { A: "1", B: "2", C: "3", D: "6", E: "Other option" },
+            answer: "B",
+            explain: "Tham số đầu tiên trong <<<2, 3>>> là kích thước Grid (số block) = 2; tham số thứ hai là số thread mỗi block = 3 (tổng số thread = 6)."
+          },
+          {
+            num: "Q23", type: "mcq",
+            question: "In CUDA, shared memory is:",
+            options: {
+              A: "Shared by all threads in all blocks",
+              B: "Shared by all threads in all grid",
+              C: "Shared among threads within the same block",
+              D: "Accessible by the host (CPU) directly",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "Shared memory trong CUDA là vùng nhớ on-chip tốc độ cao, chỉ được chia sẻ giữa các thread nằm trong cùng một block."
+          },
+          {
+            num: "Q24", type: "mcq",
+            question: "What is the scope of __syncthreads() in CUDA?",
+            options: {
+              A: "Entire grid",
+              B: "Only the current block",
+              C: "Only the current warp",
+              D: "All device threads",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "__syncthreads() là rào chắn đồng bộ (barrier) cho tất cả các thread trong cùng một block hiện tại, không đồng bộ liên block."
+          },
+          {
+            num: "Q25", type: "mcq",
+            question: "What is the global index (idx) of the thread in thread 2, block 1?",
+            code: `__global__ void kernel() {
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+}
+if kernel launched is:
+kernel<<<2, 3>>>();`,
+            options: { A: "2", B: "3", C: "5", D: "6", E: "Other option" },
+            answer: "C",
+            explain: "Với kernel<<<2, 3>>>(), ta có blockDim.x = 3. Tại threadIdx.x = 2 và blockIdx.x = 1: idx = 2 + 1 × 3 = 5."
+          },
+          {
+            num: "Ex1", type: "code",
+            question: "II. Fill code — Exercise 1 (2 điểm): Hoàn thiện chương trình CUDA tính đạo hàm bậc hai của hàm f(x) = 2*x*x/(x*x*x + 1) bằng sai phân hữu hạn.",
+            code: `#define Y1 -5.0
+#define Y2 5.0
+#define M 128
+#define h (Y2-Y1)/(M-1)
+#define GridSize 2
+#define BlockSize 8
+#define ThreadSize M/(GridSize*BlockSize)
+
+__global__ void Derivative2(float *DF2, float *F) {
+    int i, index = blockIdx.x * blockDim.x + threadIdx.x;
+    for (/* Fill code here (0.5 points): Code A */) {
+        if ((i==0)||(i==M-1))
+            *(DF2+i) = 0;
+        else
+            *(DF2+i) = (*(F+i+1) - 2* *(F+i) + *(F+i-1))/(h*h);
+        __syncthreads();
+    }
+}
+
+int main() {
+    ...
+    float *FXcpu, *DF2Xcpu;
+    float *FXgpu, *DF2Xgpu;
+    cudaMalloc((void**)&FXgpu, M*sizeof(float));
+    cudaMalloc((void**)&DF2Xgpu, M*sizeof(float));
+    //2. Copy Input from CPU to GPU
+    /* Fill code here (0.5 points): Code B */
+    //3. Define Block and Thread Structure
+    dim3 dimGrid(GridSize);
+    dim3 dimBlock(BlockSize);
+    //4. Invoke kernel
+    /* Fill code here (0.5 points): Code C */
+    //5. Copy Output from GPU to CPU
+    /* Fill code here (0.5 points): Code D */
+    ...
+}`,
+            blanks: [
+              {
+                label: "Code A (0.5 điểm) — Vòng lặp chia việc cho mỗi thread",
+                answer: "i = index * ThreadSize; i < (index + 1) * ThreadSize; i++",
+                explain: "Đề bài định nghĩa sẵn ThreadSize = M/(GridSize*BlockSize) = 8 phần tử/thread. Mỗi thread xử lý đoạn liên tiếp [index*ThreadSize, (index+1)*ThreadSize). (Cách thay thế theo grid-stride: i = index; i < M; i += GridSize * BlockSize)."
+              },
+              {
+                label: "Code B (0.5 điểm) — Copy input từ CPU sang GPU",
+                answer: "cudaMemcpy(FXgpu, FXcpu, M * sizeof(float), cudaMemcpyHostToDevice);",
+                explain: "Chép mảng đầu vào FXcpu kích thước M * sizeof(float) từ Host sang vùng nhớ FXgpu trên Device."
+              },
+              {
+                label: "Code C (0.5 điểm) — Gọi Kernel",
+                answer: "Derivative2<<<dimGrid, dimBlock>>>(DF2Xgpu, FXgpu);",
+                explain: "Chú ý thứ tự tham số trong định nghĩa kernel là (float *DF2, float *F) nên phải truyền DF2Xgpu trước, FXgpu sau."
+              },
+              {
+                label: "Code D (0.5 điểm) — Copy output từ GPU về CPU",
+                answer: "cudaMemcpy(DF2Xcpu, DF2Xgpu, M * sizeof(float), cudaMemcpyDeviceToHost);",
+                explain: "Chép kết quả đạo hàm bậc hai từ DF2Xgpu trên Device về mảng DF2Xcpu trên Host."
+              }
+            ]
+          },
+          {
+            num: "Ex2", type: "code",
+            question: "II. Fill code — Exercise 2 (2 điểm): Điền code MPI (Code E, Code F) biết khi chạy trên 4 CPU thì kết quả in ra là: 10 11 12 13 14",
+            code: `#define M 20
+int main(int argc, char *argv[]) {
+    int i, rank, size, m;
+    MPI_Status status;
+    int *A, *Ac;
+    A = (int *) malloc (M*sizeof(int));
+    MPI_Init(&argc,&argv);
+    MPI_Comm_size(MPI_COMM_WORLD,&size);
+    MPI_Comm_rank(MPI_COMM_WORLD,&rank);
+    m = M/size;
+    Ac = (int *) malloc (m*sizeof(int));
+    if (rank==0)
+        for (i = 0 ; i < M ; i++ )
+            *(A+i) = i;
+    // Distribute A from process 0 to all processes and store by Ac
+    /* Fill code here (1 points): Code E */
+    // Print Ac at process 2;
+    /* Fill code here (1 points): Code F */
+    MPI_Finalize();
+    return 0;
+}`,
+            blanks: [
+              {
+                label: "Code E (1 điểm) — Phân phối A từ process 0 sang Ac của các process",
+                answer: "MPI_Scatter(A, m, MPI_INT, Ac, m, MPI_INT, 0, MPI_COMM_WORLD);",
+                explain: "Với 4 CPU, m = 20/4 = 5. MPI_Scatter chia đều A (0..19) thành 4 đoạn: rank 0 nhận 0..4, rank 1 nhận 5..9, rank 2 nhận 10..14, rank 3 nhận 15..19. (Hoặc dùng vòng lặp MPI_Send từ rank 0 và MPI_Recv ở các rank != 0)."
+              },
+              {
+                label: "Code F (1 điểm) — In mảng Ac tại process 2",
+                answer: "if (rank == 2) {\n    for (i = 0; i < m; i++)\n        printf(\"%d \", *(Ac + i));\n    printf(\"\\n\");\n}",
+                explain: "Tại rank == 2, Ac chứa đúng 5 phần tử 10, 11, 12, 13, 14 khớp với output đề bài."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "de2",
+        title: "Đề 2 — Bộ ảnh 1795866867xxx (25 câu Trắc nghiệm + 2 bài Fill Code)",
+        meta: "Khác Q1–Q15 so với Đề 1 (có thêm Amdahl's Law, NUMA, Scalability, Latency...), Q16–Q25 tương đồng, Bài 1 CUDA CentralDifference(F, DF) đạo hàm bậc 1, Bài 2 MPI Gather về process 2.",
+        items: [
+          {
+            num: "Q1", type: "mcq",
+            question: "Which of the following best describes a MISD architecture?",
+            options: {
+              A: "Multiple processors executing the same instruction on different pieces of data.",
+              B: "A single processor executing multiple instruction streams.",
+              C: "Multiple processors each executing a different instruction stream on different data.",
+              D: "A single processor executing a single instruction stream on a single data stream."
+            },
+            answer: "C",
+            note: "Cảnh báo lỗi đề gốc: A = SIMD, C = MIMD, D = SISD, còn B là 'single processor'. Định nghĩa đúng của MISD là 'Multiple processors each executing a different instruction stream on the SAME/SINGLE data stream'. Rất có thể phương án C bị gõ nhầm 'different data' thay cho 'the same data' (và trên tờ đề có người khoanh A nhưng A là SIMD — sai hoàn toàn).",
+            explain: "MISD = Multiple Instruction, Single Data (nhiều bộ xử lý chạy các luồng lệnh khác nhau trên CÙNG một dữ liệu). Cả 4 phương án in trên đề đều chưa chính xác tuyệt đối; không chọn A (SIMD) hay D (SISD)."
+          },
+          {
+            num: "Q2", type: "mcq",
+            question: "Which of the following is a characteristic of a shared memory system?",
+            options: {
+              A: "Each processor has its own private memory and no global memory.",
+              B: "Processors communicate by passing messages over a network.",
+              C: "All processors share a single, unified address space.",
+              D: "Processors cannot directly access each other's data."
+            },
+            answer: "C",
+            explain: "Đặc trưng cốt lõi của Shared Memory là mọi bộ xử lý cùng sử dụng một không gian địa chỉ bộ nhớ thống nhất."
+          },
+          {
+            num: "Q3", type: "mcq",
+            question: "Why are distributed memory systems generally more scalable than shared memory systems?",
+            options: {
+              A: "Because they use a single, globally shared memory address space.",
+              B: "Because each processor can work independently without memory bandwidth contention.",
+              C: "Because processors can directly access any other processor's memory.",
+              D: "Because synchronization is automatic via the hardware."
+            },
+            answer: "B",
+            explain: "Mỗi node có bộ nhớ và bus riêng nên không bị nghẽn băng thông bộ nhớ chung khi mở rộng lên hàng nghìn bộ xử lý."
+          },
+          {
+            num: "Q4", type: "mcq",
+            question: "In synchronous communication, the send operation:",
+            options: {
+              A: "Returns immediately after sending the message",
+              B: "May complete before the corresponding receive is posted",
+              C: "Blocks until the receiving process starts receiving the message",
+              D: "Always uses non-blocking calls",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "Hàm gửi đồng bộ (synchronous send) bị chặn (block) cho đến khi bên nhận bắt đầu nhận thông điệp."
+          },
+          {
+            num: "Q5", type: "mcq",
+            question: "What is a potential risk of using asynchronous (non-blocking) communication improperly in parallel programs?",
+            options: {
+              A: "Deadlock due to waiting on send and receive operations.",
+              B: "Data corruption because the buffer might be modified before communication completes.",
+              C: "Inefficient CPU usage due to blocking behavior.",
+              D: "Lack of support in MPI or OpenMP libraries."
+            },
+            answer: "B",
+            explain: "Vì hàm bất đồng bộ trả về ngay khi dữ liệu có thể chưa truyền xong, nếu chương trình ghi đè lên buffer trước khi kiểm tra hoàn tất (MPI_Wait) sẽ gây sai/hỏng dữ liệu."
+          },
+          {
+            num: "Q6", type: "mcq",
+            question: "Which of the following statements are FALSE regarding granularity in parallel computing?",
+            options: {
+              A: "Fine-grained tasks require more synchronization and communication.",
+              B: "Coarse-grained tasks reduce communication overhead.",
+              C: "Granularity has no effect on parallel program performance.",
+              D: "The optimal granularity depends on both hardware architecture and the problem being solved."
+            },
+            answer: "C",
+            explain: "Phát biểu C SAI vì độ mịn (granularity) ảnh hưởng trực tiếp tới tỷ lệ tính toán/truyền thông và hiệu năng chương trình song song."
+          },
+          {
+            num: "Q7", type: "mcq",
+            question: "According to Amdahl's Law, parallel overhead:",
+            options: {
+              A: "Has no effect on the achievable speedup",
+              B: "Limits the maximum achievable speedup in parallel programs",
+              C: "Increases the parallel fraction of the program",
+              D: "Only applies to single-threaded execution",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Cùng với phần tuần tự, chi phí phụ trợ (overhead) làm giới hạn mức tăng tốc tối đa (speedup) khi tăng số bộ xử lý."
+          },
+          {
+            num: "Q8", type: "mcq",
+            question: "Which of the following factors does NOT contribute to parallel latency?",
+            options: {
+              A: "Inter-process communication delays",
+              B: "Synchronization waiting times",
+              C: "Processor clock speed",
+              D: "Network transmission times in distributed systems",
+              E: "Other option"
+            },
+            answer: "C",
+            explain: "Độ trễ song song (parallel latency) xuất phát từ truyền thông mạng, độ trễ liên tiến trình và chờ đồng bộ; xung nhịp CPU thuộc năng lực xử lý phần cứng đơn nhân."
+          },
+          {
+            num: "Q9", type: "mcq",
+            question: "You increase the number of processors in a system, but after a certain point, the total execution time does not improve. What is the most likely reason?",
+            options: {
+              A: "The problem has no parallel portions.",
+              B: "The problem has reached its scalability limit due to communication or synchronization overhead.",
+              C: "The problem is running in a single-threaded mode.",
+              D: "The problem size is automatically increasing with the processor count."
+            },
+            answer: "B",
+            explain: "Khi số CPU vượt ngưỡng hợp lý, chi phí truyền thông/đồng bộ và phần tuần tự theo định luật Amdahl triệt tiêu lợi ích từ việc thêm CPU."
+          },
+          {
+            num: "Q10", type: "mcq",
+            question: "Which of the following is a main characteristic of a NUMA system?",
+            options: {
+              A: "All processors have identical memory access times to all locations.",
+              B: "Each processor accesses its local memory faster than remote memory.",
+              C: "Processors share no memory and communicate only via message passing.",
+              D: "NUMA systems are a form of distributed memory architecture."
+            },
+            answer: "B",
+            explain: "NUMA (Non-Uniform Memory Access) cho phép dùng chung không gian địa chỉ, nhưng CPU truy cập RAM gắn trực tiếp (local) nhanh hơn RAM ở node khác (remote)."
+          },
+          {
+            num: "Q11", type: "mcq",
+            question: "Which of the following statements about task dependency are TRUE?",
+            options: {
+              A: "Tasks with dependencies can always execute in parallel without synchronization.",
+              B: "Task dependencies may require synchronization mechanisms like barriers or locks.",
+              C: "Dependencies only occur in data but not in control or resources.",
+              D: "No correct answer"
+            },
+            answer: "B",
+            explain: "Khi các tác vụ phụ thuộc nhau (dữ liệu, điều khiển hoặc tài nguyên), cần cơ chế đồng bộ như barrier hoặc lock để đảm bảo thứ tự thực thi đúng."
+          },
+          {
+            num: "Q12", type: "mcq",
+            question: "Which of the following statements are TRUE regarding the message passing model?",
+            options: {
+              A: "Processes have independent local memories.",
+              B: "It simplifies synchronization in shared memory systems.",
+              C: "Data transfer between processes happens implicitly without explicit calls.",
+              D: "No correct answer"
+            },
+            answer: "A",
+            explain: "Trong mô hình truyền thông điệp (MPI), mỗi tiến trình có bộ nhớ cục bộ độc lập và trao đổi dữ liệu tường minh qua Send/Recv."
+          },
+          {
+            num: "Q13", type: "mcq",
+            question: "What factors that do not influence the efficiency of domain decomposition?",
+            options: {
+              A: "Load balancing among processors",
+              B: "Amount of boundary data exchanged",
+              C: "The compiler's ability to optimize loops",
+              D: "Network latency in distributed memory systems"
+            },
+            answer: "C",
+            explain: "Hiệu quả phân rã miền phụ thuộc vào cân bằng tải, lượng dữ liệu biên phải trao đổi và độ trễ mạng; tối ưu vòng lặp của compiler không quyết định chất lượng phân rã miền."
+          },
+          {
+            num: "Q14", type: "mcq",
+            question: "What is Functional Decomposition in parallel programming?",
+            options: {
+              A: "Dividing data into smaller chunks for processing by multiple threads",
+              B: "Dividing computation into distinct tasks or functions that can be executed in parallel",
+              C: "Increasing the number of cores to improve performance",
+              D: "Splitting a loop into smaller loops to execute in parallel",
+              E: "Other option"
+            },
+            answer: "B",
+            explain: "Phân rã chức năng tập trung tách công việc tính toán thành các tác vụ/hàm riêng biệt chạy song song."
+          },
+          {
+            num: "Q15", type: "mcq",
+            question: "Which value has the speedup of a parallel program that achieves an efficiency of 75% on 24 processors?",
+            options: { A: "18", B: "24", C: "16", D: "20", E: "Other option" },
+            answer: "A",
+            explain: "Speedup = Efficiency × P = 0.75 × 24 = 18."
+          },
+          {
+            num: "Q16", type: "mcq",
+            question: "In an OpenMP program, when a thread reaches a ...... directive, it creates a team of threads and becomes the master of the team.",
+            options: { A: "barrier", B: "Parallel", C: "Critical", D: "for", E: "Other option" },
+            answer: "B",
+            explain: "Chỉ thị #pragma omp parallel khởi tạo một nhóm các thread (team) và luồng gặp chỉ thị đó trở thành master thread (ID = 0)."
+          },
+          {
+            num: "Q17", type: "mcq",
+            question: 'How many times "Parallel Processing" will get printed in the following code? (Vòng lặp i < 10, 10 threads)',
+            options: { A: "0", B: "1000", C: "100", D: "10", E: "Other option" },
+            answer: "C",
+            explain: "Giống Q17 Đề 1: 10 threads × 10 lần lặp mỗi thread = 100 lần in."
+          },
+          {
+            num: "Q18 – Q25", type: "mcq",
+            question: "Q18 (MPI), Q19 (Point-to-point), Q20 (MPI_Reduce = 10), Q21 (CUDA kernel), Q22 (printBlockIDs<<<2,3>>> = 2 blocks), Q23 (CUDA shared memory), Q24 (__syncthreads), Q25 (idx = 5)",
+            options: {
+              A: "Q18: A | Q19: B | Q20: A (10) | Q21: C",
+              B: "Q22: B (2) | Q23: C | Q24: Only the current block | Q25: C (5)"
+            },
+            answer: "B",
+            note: "Lưu ý ở Q24 trên Đề 2, chữ 'Entire grid' bị in dính vào dòng câu hỏi, nên 'Only the current block' mang nhãn A (thay vì B như Đề 1). Đáp án đúng vẫn là 'Only the current block'.",
+            explain: "Q18–Q25 của Đề 2 trùng hoàn toàn nội dung với Q18–Q25 của Đề 1 (chỉ khác vị trí nhãn A/B ở Q24 do lỗi dàn trang)."
+          },
+          {
+            num: "Ex1", type: "code",
+            question: "II. Fill code — Exercise 1 (2 điểm): CUDA tính đạo hàm bậc nhất của f(x) = 8*x/(x*x + 1) với chữ ký CentralDifference(float *F, float *DF).",
+            code: `#define X1 -10.0
+#define X2 10.0
+#define N 1024
+#define h (X2-X1)/(N-1)
+#define GridSize 2
+#define BlockSize 8
+#define ThreadSize N/(GridSize*BlockSize)
+
+__global__ void CentralDifference(float *F, float *DF) {
+    int i, index = blockIdx.x * blockDim.x + threadIdx.x;
+    for (/* Fill code here (0.5 points): Code A */) {
+        if ((i==0)||(i==N-1))
+            *(DF+i) = 0;
+        else
+            *(DF+i) = (*(F+i+1) - *(F+i-1))/(2*h);
+        __syncthreads();
+    }
+}
+
+int main() {
+    float *Fcpu, *DFcpu;
+    float *Fgpu, *DFgpu;
+    cudaMalloc((void**)&Fgpu, N*sizeof(float));
+    cudaMalloc((void**)&DFgpu, N*sizeof(float));
+    /* Code B */
+    dim3 dimGrid(GridSize);
+    dim3 dimBlock(BlockSize);
+    /* Code C */
+    /* Code D */
+}`,
+            blanks: [
+              {
+                label: "Code A (0.5 điểm)",
+                answer: "i = index * ThreadSize; i < (index + 1) * ThreadSize; i++",
+                explain: "ThreadSize = 1024 / 16 = 64 phần tử/thread. Mỗi thread chạy từ index*ThreadSize tới (index+1)*ThreadSize - 1."
+              },
+              {
+                label: "Code B (0.5 điểm)",
+                answer: "cudaMemcpy(Fgpu, Fcpu, N * sizeof(float), cudaMemcpyHostToDevice);",
+                explain: "Lưu ý tên biến trong đề này là Fcpu và Fgpu (khác với FXcpu/FXgpu ở đề khác)."
+              },
+              {
+                label: "Code C (0.5 điểm)",
+                answer: "CentralDifference<<<dimGrid, dimBlock>>>(Fgpu, DFgpu);",
+                explain: "Trong bản đề 1795866867680, tham số hàm là (float *F, float *DF) nên truyền (Fgpu, DFgpu)."
+              },
+              {
+                label: "Code D (0.5 điểm)",
+                answer: "cudaMemcpy(DFcpu, DFgpu, N * sizeof(float), cudaMemcpyDeviceToHost);",
+                explain: "Chép kết quả từ DFgpu trên GPU về DFcpu trên CPU."
+              }
+            ]
+          },
+          {
+            num: "Ex2", type: "code",
+            question: "II. Fill code — Exercise 2 (2 điểm): MPI gom mảng Ac (m = 5, giá trị 0 1 2 3 4) từ tất cả các process về process 2, in ra: 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4",
+            code: `#define m 5
+int main(int argc, char *argv[]) {
+    int i, rank, size, M;
+    MPI_Status status;
+    int *A, *Ac;
+    Ac = (int *) malloc (m*sizeof(int));
+    MPI_Init(&argc,&argv);
+    MPI_Comm_size(MPI_COMM_WORLD,&size);
+    MPI_Comm_rank(MPI_COMM_WORLD,&rank);
+    M = m*size;
+    A = (int *) malloc (M*sizeof(int));
+    for ( i = 0 ; i < m ; i++ )
+        *(Ac+i) = i;
+    // All processes send its Ac to process 2
+    /* Fill code here (1 points): Code E */
+    // Print A at process 2;
+    /* Fill code here (1 points): Code F */
+    MPI_Finalize();
+    return 0;
+}`,
+            blanks: [
+              {
+                label: "Code E (1 điểm) — Gom dữ liệu về process 2",
+                answer: "MPI_Gather(Ac, m, MPI_INT, A, m, MPI_INT, 2, MPI_COMM_WORLD);",
+                explain: "Hàm tập thể MPI_Gather thu gom m phần tử Ac từ mỗi rank ghép nối tiếp vào mảng A tại root = 2. (Nếu viết bằng Point-to-point: rank != 2 gọi MPI_Send(Ac, m, MPI_INT, 2, 0, MPI_COMM_WORLD); rank == 2 tự copy phần của mình vào A + 2*m và lặp p != 2 gọi MPI_Recv(A + p*m, m, MPI_INT, p, 0, MPI_COMM_WORLD, &status);)."
+              },
+              {
+                label: "Code F (1 điểm) — In mảng A tại process 2",
+                answer: "if (rank == 2) {\n    for (i = 0; i < M; i++)\n        printf(\"%d \", *(A + i));\n    printf(\"\\n\");\n}",
+                explain: "Chỉ process 2 in toàn bộ M = 20 phần tử của mảng A."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "de3",
+        title: "Đề 3 — File HPC.1.png (Trang 1: Q1 – Q13)",
+        meta: "Ảnh chụp trang 1 một đề thi khác tập trung vào SIMD, Shared vs Distributed Memory, Fine-grained parallelism, Latency, Scalability, UMA và Domain Decomposition.",
+        items: [
+          {
+            num: "Q1", type: "mcq",
+            question: "Which of the following best describes a SIMD architecture?",
+            options: {
+              A: "Multiple processors executing the same instruction on different pieces of data.",
+              B: "A single processor executing multiple instruction streams.",
+              C: "Multiple processors each executing a different instruction stream on different data.",
+              D: "A single processor executing a single instruction stream on a single data stream."
+            },
+            answer: "A",
+            explain: "SIMD (Single Instruction, Multiple Data): một luồng lệnh điều khiển nhiều bộ xử lý cùng thực thi trên nhiều mảnh dữ liệu khác nhau."
+          },
+          {
+            num: "Q2", type: "mcq",
+            question: "What is a primary challenge in designing shared memory parallel programs?",
+            options: {
+              A: "Load balancing is impossible.",
+              B: "Ensuring that processors do not interfere with each other when accessing shared data.",
+              C: "Memory is not accessible by any other processor.",
+              D: "Each processor must use message passing to communicate."
+            },
+            answer: "B",
+            explain: "Thách thức lớn nhất của Shared Memory là tránh xung đột dữ liệu (race condition) khi nhiều CPU cùng đọc/ghi vào vùng nhớ chung."
+          },
+          {
+            num: "Q3", type: "mcq",
+            question: "What is a significant advantage of distributed memory systems compared to shared memory systems?",
+            options: {
+              A: "Lower communication latency between processors",
+              B: "Scalability to a very large number of processors",
+              C: "Simplified data sharing using global variables",
+              D: "No need for message passing between processors"
+            },
+            answer: "B",
+            explain: "Hệ thống bộ nhớ phân tán mở rộng dễ dàng lên quy mô cực lớn (cụm máy chủ/siêu máy tính) vì không bị giới hạn bởi bus bộ nhớ chung."
+          },
+          {
+            num: "Q4", type: "mcq",
+            question: "Synchronous communication operations refer to",
+            options: {
+              A: "Involves only those tasks executing a communication operation",
+              B: "It exists between program statements when the order of statement execution affects the results of the program.",
+              C: "It refers to the practice of distributing work among tasks so that all tasks are kept busy all of the time. It can be considered as minimization of task idle time.",
+              D: "None of the option"
+            },
+            answer: "A",
+            explain: "Theo định nghĩa của giáo trình LLNL: giao tiếp đồng bộ liên quan trực tiếp (và yêu cầu bắt tay đồng thời) giữa các tác vụ đang thực hiện lệnh truyền tin đó (B là Data dependence, C là Load balancing)."
+          },
+          {
+            num: "Q5", type: "mcq",
+            question: "Which of the following best describes asynchronous communication in parallel programming?",
+            options: {
+              A: "The sending process waits until the receiving process acknowledges the message.",
+              B: "The sending process proceeds with computation immediately after initiating communication.",
+              C: "All processes are forced to synchronize before communication begins.",
+              D: "Communication happens implicitly without programmer control."
+            },
+            answer: "B",
+            explain: "Giao tiếp bất đồng bộ (non-blocking) cho phép tiến trình gửi tiếp tục tính toán ngay sau khi khởi tạo tác vụ truyền dữ liệu."
+          },
+          {
+            num: "Q6", type: "mcq",
+            question: "Which of the following is an example of fine-grained parallelism?",
+            options: {
+              A: "Each processor solves an entire independent simulation.",
+              B: "Each processor handles a single element computation in a matrix multiply, synchronizing after every operation.",
+              C: "Each server processes a different user request in a web server farm.",
+              D: "Each processor processes a separate file in a batch processing system."
+            },
+            answer: "B",
+            explain: "Song song mức mịn (fine-grained) có khối lượng tính toán rất nhỏ giữa các lần đồng bộ/truyền thông (tính từng phần tử rồi đồng bộ ngay)."
+          },
+          {
+            num: "Q7", type: "mcq",
+            question: "Parallel Overhead is",
+            options: {
+              A: "Observed speedup of a code which has been parallelized, defined as: wall-clock time of serial execution and wall-clock time of parallel execution",
+              B: "The amount of time required to coordinate parallel tasks. It includes factors such as: Task start-up time, Synchronizations, Data communications.",
+              C: "Refers to the hardware that comprises a given parallel system - having many processors",
+              D: "None of the option"
+            },
+            answer: "B",
+            explain: "Parallel Overhead là tổng thời gian điều phối tác vụ song song (khởi tạo, đồng bộ, truyền thông) không có trong chương trình tuần tự."
+          },
+          {
+            num: "Q8", type: "mcq",
+            question: "Latency is",
+            options: {
+              A: "Partitioning in that the data associated with a problem is decompose.",
+              B: "Partitioning in that, the focus is on the computation that is to be performed rather than on the data manipulated by the computation.",
+              C: "It is the time it takes to send a minimal (0 byte) message from one point to other point",
+              D: "None of the option"
+            },
+            answer: "C",
+            explain: "Latency (độ trễ mạng/truyền thông) là thời gian để gửi một thông điệp tối thiểu (0 byte) từ điểm A tới điểm B."
+          },
+          {
+            num: "Q9", type: "mcq",
+            question: 'What does it mean if a parallel program has "poor scalability"?',
+            options: {
+              A: "Its performance improves almost linearly with more processors.",
+              B: "Adding more processors results in little or no performance gain.",
+              C: "The program runs slower with more processors.",
+              D: "The program does not use parallelism at all."
+            },
+            answer: "B",
+            explain: "Khả năng mở rộng kém (poor scalability) nghĩa là tăng số lượng bộ xử lý nhưng tốc độ thực thi tăng rất ít hoặc không tăng."
+          },
+          {
+            num: "Q10", type: "mcq",
+            question: "Which of the following is a characteristic of a UMA system?",
+            options: {
+              A: "Memory access time depends on the processor's location.",
+              B: "Each processor has private memory, inaccessible to others.",
+              C: "All processors have the same latency when accessing any memory location.",
+              D: "Processors communicate using message passing."
+            },
+            answer: "C",
+            explain: "UMA (Uniform Memory Access): mọi bộ xử lý có độ trễ truy cập như nhau đối với mọi vị trí trong bộ nhớ dùng chung."
+          },
+          {
+            num: "Q11", type: "mcq",
+            question: "Which of the following describes a dependency between two tasks?",
+            options: {
+              A: "Both tasks can execute simultaneously without issues.",
+              B: "One task produces data that the other task needs to start.",
+              C: "Both tasks operate on completely separate data.",
+              D: "Tasks are unrelated and have no communication."
+            },
+            answer: "B",
+            explain: "Phụ thuộc dữ liệu xảy ra khi tác vụ sau cần dữ liệu do tác vụ trước tạo ra nên không thể chạy trước khi tác vụ kia hoàn tất."
+          },
+          {
+            num: "Q12", type: "mcq",
+            question: "Why might the message passing model outperform shared memory for large-scale clusters?",
+            options: {
+              A: "Because shared memory systems have unlimited scalability.",
+              B: "Because message passing avoids memory bus contention.",
+              C: "Because message passing requires less programmer effort.",
+              D: "Because all processors can freely access any memory location in message passing systems."
+            },
+            answer: "B",
+            explain: "Message passing tránh được tình trạng tranh chấp bus bộ nhớ (memory bus contention) vốn là nút thắt cổ chai của shared memory khi số CPU lớn."
+          },
+          {
+            num: "Q13", type: "mcq",
+            question: "What is a key challenge of domain decomposition in parallel computing? (Ảnh bị cắt phương án D)",
+            options: {
+              A: "Ensuring all subdomains have different programming languages",
+              B: "Minimizing communication between subdomains while maintaining data consistency",
+              C: "Using only shared memory architectures"
+            },
+            answer: "B",
+            explain: "Thách thức trọng tâm khi phân rã miền dữ liệu là giảm thiểu trao đổi dữ liệu biên giữa các miền con mà vẫn giữ đúng tính nhất quán dữ liệu."
+          }
+        ]
+      },
+      {
+        id: "de4",
+        title: "Đề 4 — Đề thi cuối kỳ 20222 (IT4130E) &amp; các mảnh OpenMP / CUDA / MPI",
+        meta: "Gồm ảnh Image (2), Image (3), Image (4), Image (1), Image.jpg và các bản nén 2aOboRENo*. Một số câu (Q17 C–D, Q18–Q22) không có trong ảnh chụp old-exam.",
+        items: [
+          {
+            num: "Q1", type: "mcq",
+            question: "Which of the following is not type of Flynn's lassification [classification] of computer?",
+            options: { A: "SISD", B: "SIDD", C: "MISD", D: "MIMD" },
+            answer: "B",
+            explain: "4 loại của Flynn là SISD, SIMD, MISD, MIMD. 'SIDD' là đáp án sai (gõ sai từ SIMD)."
+          },
+          {
+            num: "Q2", type: "mcq",
+            question: "In shared Memory",
+            options: {
+              A: "Changes in a memory location effected by one processor do not affect all other processors.",
+              B: "Changes in a memory location effected by one processor are visible to all other processors",
+              C: "Changes in a memory location effected by one processor are randomly visible to all other processors.",
+              D: "None of these"
+            },
+            answer: "B",
+            explain: "Mọi CPU dùng chung không gian địa chỉ nên thay đổi từ một bộ xử lý sẽ hiển thị với các bộ xử lý khác."
+          },
+          {
+            num: "Q3", type: "mcq",
+            question: "In distributed Memory",
+            options: {
+              A: "A computer architecture where all processors have direct access to common physical memory",
+              B: "It refers to network based memory access for physical memory that is not common",
+              C: "Parallel tasks typically need to exchange dat(A) There are several ways this can be accomplished, such as through, a shared memory bus or over a network, however the actual event of data exchange is commonly referred to as communications regardless of the method employ",
+              D: "None of these"
+            },
+            answer: "C",
+            explain: "Trích nguyên văn định nghĩa trong slide LLNL cho Distributed Memory: các tác vụ song song phải trao đổi dữ liệu (communications)."
+          },
+          {
+            num: "Q4", type: "mcq",
+            question: "Synchronous communication operations referred to?",
+            options: {
+              A: "Involves only those tasks executing a communication operation",
+              B: "It exists between program statements when the order of statement execution affects the results of the program.",
+              C: "It refers to the practice of distributing work among tasks so that all tasks are kept busy all of the time. It can be considered as minimization of task idle time.",
+              D: "None of these"
+            },
+            answer: "A",
+            explain: "Theo định nghĩa LLNL, giao tiếp đồng bộ liên quan trực tiếp đến đúng các tác vụ đang thực thi thao tác truyền nhận đó (cùng bắt tay thực hiện)."
+          },
+          {
+            num: "Q5", type: "mcq",
+            question: "Granularity is?",
+            options: {
+              A: "In parallel computing, it is a qualitative measure of the ratio of computation to communication",
+              B: "Here relatively small amounts of computational work are done between communication events",
+              C: "Relatively large amounts of computational work are done between communication / synchronization events",
+              D: "None of these"
+            },
+            answer: "A",
+            explain: "Granularity là thước đo định tính tỷ lệ giữa khối lượng tính toán và khối lượng truyền thông (B là Fine-grain, C là Coarse-grain)."
+          },
+          {
+            num: "Q6", type: "mcq",
+            question: "Parallel Overhead is?",
+            options: {
+              A: "Observed speedup of a code which has been parallelized, defined as: wall-clock time of serial execution and wall-clock time of parallel execution",
+              B: "The amount of time required to coordinate parallel tasks. It includes factors such as: Task start-up time, Synchronizations, Data communications.",
+              C: "Refers to the hardware that comprises a given parallel system - having many processors",
+              D: "None of these"
+            },
+            answer: "B",
+            explain: "Parallel Overhead là thời gian điều phối các tác vụ song song (khởi tạo, đồng bộ, truyền thông)."
+          },
+          {
+            num: "Q7", type: "mcq",
+            question: "Scalability refers to a parallel system's (hardware and/or software) ability",
+            options: {
+              A: "To demonstrate a proportionate increase in parallel speedup with the removal of some processors",
+              B: "To demonstrate a proportionate increase in parallel speedup with the addition of more processors",
+              C: "To demonstrate a proportionate decrease in parallel speedup with the addition of more processors",
+              D: "None of these"
+            },
+            answer: "B",
+            explain: "Tính khả mở (Scalability) là khả năng tăng tốc tương xứng khi bổ sung thêm nhiều bộ xử lý."
+          },
+          {
+            num: "Q8", type: "mcq",
+            question: "Non-Uniform Memory Access (NUMA) is?",
+            options: {
+              A: "Here all processors have equal access and access times to memory",
+              B: "Here if one processor updates a location in shared memory, all the other processors know about the update.",
+              C: "Here one SMP can directly access memory of another SMP and not all processors have equal access time to all memories",
+              D: "None of these"
+            },
+            answer: "C",
+            explain: "NUMA kết nối nhiều SMP; mỗi CPU truy cập bộ nhớ của SMP khác được nhưng thời gian truy cập không đồng đều."
+          },
+          {
+            num: "Q9", type: "mcq",
+            question: "Task dependency graph is?",
+            options: { A: "directed", B: "undirected", C: "acyclic directed", D: "acyclic undirected" },
+            answer: "C",
+            explain: "Đồ thị phụ thuộc tác vụ là đồ thị có hướng không chu trình (DAG - Directed Acyclic Graph)."
+          },
+          {
+            num: "Q10", type: "mcq",
+            question: "In the threads model of parallel programming",
+            options: {
+              A: "A single process can have multiple, concurrent execution paths.",
+              B: "A single process can have single, concurrent execution paths.",
+              C: "A multiple process can have single concurrent execution paths.",
+              D: "None of these"
+            },
+            answer: "A",
+            explain: "Mô hình đa luồng cho phép một tiến trình duy nhất có nhiều luồng thực thi đồng thời."
+          },
+          {
+            num: "Q11", type: "mcq",
+            question: "Data dependence is? (Ảnh Image (3) chỉ chụp tới phương án B, các phương án C, D bị cắt)",
+            options: {
+              A: "Involves only those tasks executing a communication operation",
+              B: "It exists between program statements when the order of statement execution affects the results of the program."
+            },
+            answer: "B",
+            explain: "Phụ thuộc dữ liệu xảy ra khi thứ tự thực thi các câu lệnh làm thay đổi kết quả của chương trình."
+          },
+          {
+            num: "Q12", type: "mcq",
+            question: "Which of followings is an example of domain decomposition?",
+            options: { A: "Matrix multiplication", B: "merge sort", C: "quick sorth", D: "15 puzzal" },
+            answer: "A",
+            explain: "Nhân ma trận là ví dụ kinh điển của phân rã miền dữ liệu (chia ma trận thành các dải hàng/cột hoặc block con)."
+          },
+          {
+            num: "Q13", type: "mcq",
+            question: "In designing a parallel program, one has to break the problem into discreet chunks of work that can be distributed to multiple tasks. This is known as",
+            options: { A: "Decomposition", B: "Splitting", C: "Compounding", D: "Computing" },
+            answer: "A",
+            explain: "Chia nhỏ bài toán thành các phần việc để phân phối gọi là Decomposition."
+          },
+          {
+            num: "Q14", type: "mcq",
+            question: "Functional Decomposition is?",
+            options: {
+              A: "Partitioning in that the data associated with a problem is decompose(D) Each parallel task then works on a portion of the dat(A)",
+              B: "Partitioning in that, the focus is on the computation that is to be performed rather than on the data manipulated by the computation. The problem is decomposed according to the work that must be done. Each task then performs a portion of the overall work.",
+              C: "It is the time it takes to send a minimal (0 byte) message from point A to point (B)",
+              D: "None of these"
+            },
+            answer: "B",
+            explain: "Functional Decomposition phân rã dựa trên công việc/chức năng tính toán cần thực hiện thay vì dữ liệu (A là Domain Decomposition, C là Latency)."
+          },
+          {
+            num: "Q15", type: "mcq",
+            question: "Which value has the speedup of a parallel program that achieves an efficiency of 75% on 32 processors?",
+            options: { A: "18", B: "24", C: "16", D: "20" },
+            answer: "B",
+            explain: "Speedup = Efficiency × P = 0.75 × 32 = 24."
+          },
+          {
+            num: "Q16", type: "mcq",
+            question: "The type of parallelism supported by GPU-CUDA is best described as",
+            options: {
+              A: "MISD (Multiple instruction sinngle data)",
+              B: "MIMT (Multiple instruction multiple thread)",
+              C: "SISD (Single instruction single data)",
+              D: "MIMD (Multiple instruction mutiple data)"
+            },
+            answer: "D",
+            note: "Trong thực tế GPU CUDA dùng mô hình SIMT (Single Instruction, Multiple Threads), nhưng không có trong 4 đáp án in trên đề nên theo barem khóa 20222 chọn D (MIMD).",
+            explain: "Trong 4 lựa chọn cho sẵn của đề (không có SIMD/SIMT), D (MIMD) được dùng để chỉ khả năng nhiều luồng/SM chạy song song."
+          },
+          {
+            num: "Q17", type: "mcq",
+            question: "Within a parallel region, declared variables are by default __________. (Ảnh bị cắt phương án C, D; Q18–Q22 không có trong ảnh)",
+            options: {
+              A: "Private",
+              B: "Local",
+              C: "Public (khuyết trong ảnh)",
+              D: "Shared (khuyết trong ảnh)"
+            },
+            answer: "D",
+            note: "Lưu ý kỹ: Biến đã khai báo TRƯỚC vùng parallel mặc định là Shared; nếu là biến khai báo BÊN TRONG khối lệnh của vùng parallel thì là Private/Local. Trong đề 20222 cũ (xem thêm trac_nghiem.md), câu này thường chọn Shared hoặc Local tùy theo ngữ cảnh 'declared before vs inside'.",
+            explain: "Trong OpenMP, biến khai báo bên trong thân khối #pragma omp parallel mặc định là private (cục bộ cho từng thread), còn biến có sẵn từ ngoài đi vào mặc định là shared."
+          },
+          {
+            num: "Q23", type: "mcq",
+            question: "Which of the following correctly describes a GPU kernel? (Ảnh Image (4).jpg)",
+            options: {
+              A: "A kernel is part of the GPU's internal micro-operating system, allowing it to act as in independent host",
+              B: "A kernel may contain a mix of host and GPU code",
+              C: "All thread blocks involved in the same computation use the same kernel",
+              D: "All of the options are correct"
+            },
+            answer: "C",
+            explain: "Một lần gọi kernel khởi chạy một grid gồm nhiều thread block cùng thực thi chung hàm kernel đó trên GPU."
+          },
+          {
+            num: "Ex1 (CUDA)", type: "code",
+            question: "Image (4).jpg & Image (1).jpg — Exercise 1 (2 điểm): CUDA tính đạo hàm bậc 1 với chữ ký CentralDifference(float *DF, float *F) và biến FXcpu, DFXcpu, FXgpu, DFXgpu.",
+            code: `#define N 1024
+#define GridSize 2
+#define BlockSize 8
+#define ThreadSize N/(GridSize*BlockSize)
+
+__global__ void CentralDifference(float *DF, float *F) {
+    int i, index = blockIdx.x * blockDim.x + threadIdx.x;
+    for (/* Code A */) {
+        if ((i==0)||(i==N-1)) *(DF+i) = 0;
+        else *(DF+i) = (*(F+i+1) - *(F+i-1))/(2*h);
+        __syncthreads();
+    }
+}`,
+            blanks: [
+              {
+                label: "Code A",
+                answer: "i = index * ThreadSize; i < (index + 1) * ThreadSize; i++",
+                explain: "Mỗi thread phụ trách ThreadSize = 64 phần tử."
+              },
+              {
+                label: "Code B",
+                answer: "cudaMemcpy(FXgpu, FXcpu, N * sizeof(float), cudaMemcpyHostToDevice);",
+                explain: "Chép dữ liệu đầu vào FXcpu lên FXgpu."
+              },
+              {
+                label: "Code C",
+                answer: "CentralDifference<<<dimGrid, dimBlock>>>(DFXgpu, FXgpu);",
+                explain: "Chú ý ở đề này DF đứng trước F trong định nghĩa CentralDifference(float *DF, float *F)."
+              },
+              {
+                label: "Code D",
+                answer: "cudaMemcpy(DFXcpu, DFXgpu, N * sizeof(float), cudaMemcpyDeviceToHost);",
+                explain: "Chép kết quả DFXgpu từ GPU về DFXcpu trên CPU."
+              }
+            ]
+          },
+          {
+            num: "Ex2 (MPI - rank 1)", type: "code",
+            question: "Image (1).jpg & Image.jpg — Exercise 2 (2 điểm): Tất cả process gửi Ac (m = 5) về process 1, in A tại process 1 ra: 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4 0 1 2 3 4",
+            blanks: [
+              {
+                label: "Code E (hoặc Code C trong Image.jpg) — Gửi Ac từ mọi process về process 1",
+                answer: "MPI_Gather(Ac, m, MPI_INT, A, m, MPI_INT, 1, MPI_COMM_WORLD);",
+                explain: "Tương tự Đề 2 Ex2 nhưng tham số root là 1 (thay vì 2)."
+              },
+              {
+                label: "Code F (hoặc Code D trong Image.jpg) — In A tại process 1",
+                answer: "if (rank == 1) {\n    for (i = 0; i < M; i++)\n        printf(\"%d \", *(A + i));\n    printf(\"\\n\");\n}",
+                explain: "Kiểm tra rank == 1 rồi in toàn bộ M phần tử của mảng A."
+              }
+            ]
+          },
+          {
+            num: "OpenMP (Image.jpg)", type: "code",
+            question: "Image.jpg (phần trên) — OpenMP tính tích phân bằng quy tắc hình thang: điền Code B trong vòng lặp for của mỗi thread.",
+            code: `id = omp_get_thread_num();
+start = id*Ns;
+end = start + Ns;
+if (id == 0) start = 1;
+tong = 0;
+for (/* Fill code here (1 points): Code B */) {
+    tong = tong + fx(a+i*h);
+}
+tongPerThread[id] = tong;
+...
+tichphan = (fa + fb + 2*tong_global)*h/2;`,
+            blanks: [
+              {
+                label: "Code B (1 điểm) — Điều kiện vòng lặp for của mỗi thread",
+                answer: "i = start; i < end; i++",
+                explain: "Quy tắc hình thang tính tổng các điểm trong (từ i = 1 đến N - 1) vì điểm đầu (fa) và điểm cuối (fb) đã cộng riêng ngoài công thức. Thread 0 được đẩy start = 1 để bỏ i = 0; các thread chạy từ start đến end - 1 (nếu N chia hết cho numThreads thì thread cuối có end = N nên dừng ở N - 1)."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("questions-root");
+    const emptyState = document.getElementById("empty-state");
+    const statTotal = document.getElementById("stat-total");
+    const statVisible = document.getElementById("stat-visible");
+    const searchInput = document.getElementById("search-input");
+    const typeToggleBtn = document.getElementById("type-toggle");
+    const toggleAllBtn = document.getElementById("toggle-all-btn");
+    const filterButtons = document.querySelectorAll("[data-filter-exam]");
+
+    let activeExam = "all";
+    let activeType = "all"; // all | mcq | code
+    let searchQuery = "";
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderAll() {
+      let totalCount = 0;
+      const frag = document.createDocumentFragment();
+
+      for (const exam of EXAM_DATA) {
+        const sec = document.createElement("section");
+        sec.className = "exam-section";
+        sec.id = exam.id;
+        sec.dataset.exam = exam.id;
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.innerHTML = `<h2>${exam.title}</h2><p class="section-meta">${exam.meta}</p>`;
+        sec.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "q-list";
+
+        for (const item of exam.items) {
+          totalCount++;
+          const card = document.createElement("article");
+          card.className = "q-card";
+          card.dataset.exam = exam.id;
+          card.dataset.type = item.type;
+
+          const top = document.createElement("div");
+          top.className = "q-top";
+          const badges = document.createElement("div");
+          badges.className = "q-badges";
+          badges.innerHTML = `
+            <span class="badge">${exam.id.toUpperCase()} · ${escapeHtml(item.num)}</span>
+            <span class="badge ${item.type === "mcq" ? "badge-mcq" : "badge-code"}">
+              ${item.type === "mcq" ? "Trắc nghiệm" : "Điền Code"}
+            </span>
+            ${item.note ? '<span class="badge badge-warn">Có lưu ý đề</span>' : ""}
+          `;
+          top.appendChild(badges);
+          card.appendChild(top);
+
+          const title = document.createElement("p");
+          title.className = "q-title";
+          title.textContent = item.question;
+          card.appendChild(title);
+
+          if (item.code) {
+            const pre = document.createElement("pre");
+            pre.setAttribute("role", "region");
+            pre.setAttribute("aria-label", `Mã nguồn câu ${item.num}`);
+            pre.setAttribute("tabindex", "0");
+            const codeEl = document.createElement("code");
+            codeEl.textContent = item.code;
+            pre.appendChild(codeEl);
+            card.appendChild(pre);
+          }
+
+          if (item.options) {
+            const ul = document.createElement("ul");
+            ul.className = "options-list";
+            for (const [key, val] of Object.entries(item.options)) {
+              const li = document.createElement("li");
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-btn";
+              btn.dataset.optKey = key;
+              btn.dataset.correct = item.answer;
+              const isCorrect = key === item.answer;
+              if (isCorrect) {
+                btn.dataset.state = "correct";
+              }
+              btn.innerHTML = `<span class="opt-key">${escapeHtml(key)}.</span><span>${escapeHtml(val)}</span>${isCorrect ? '<span class="opt-tag">✓ Đúng</span>' : ""}`;
+              li.appendChild(btn);
+              ul.appendChild(li);
+            }
+            card.appendChild(ul);
+          }
+
+          const details = document.createElement("details");
+          details.className = "answer-box";
+          details.open = true;
+          const summary = document.createElement("summary");
+          summary.textContent = "Xem đáp án & giải thích ngắn";
+          details.appendChild(summary);
+
+          const inner = document.createElement("div");
+          inner.className = "answer-inner";
+
+          if (item.type === "mcq") {
+            const ansP = document.createElement("p");
+            ansP.className = "ans-line";
+            const ansText = item.options?.[item.answer] ? `${item.answer}. ${item.options[item.answer]}` : item.answer;
+            ansP.textContent = `Đáp án đúng: ${ansText}`;
+            inner.appendChild(ansP);
+
+            const expP = document.createElement("p");
+            expP.className = "explain-line";
+            expP.textContent = `Giải thích: ${item.explain}`;
+            inner.appendChild(expP);
+          } else if (item.blanks) {
+            const bList = document.createElement("div");
+            bList.className = "code-blank-list";
+            for (const b of item.blanks) {
+              const bItem = document.createElement("div");
+              bItem.className = "code-blank-item";
+              const bTitle = document.createElement("p");
+              bTitle.className = "ans-line";
+              bTitle.textContent = b.label;
+              const bPre = document.createElement("pre");
+              bPre.setAttribute("tabindex", "0");
+              const bCode = document.createElement("code");
+              bCode.textContent = b.answer;
+              bPre.appendChild(bCode);
+              const bExp = document.createElement("p");
+              bExp.className = "explain-line";
+              bExp.textContent = `Giải thích: ${b.explain}`;
+              bItem.append(bTitle, bPre, bExp);
+              bList.appendChild(bItem);
+            }
+            inner.appendChild(bList);
+          }
+
+          if (item.note) {
+            const noteDiv = document.createElement("div");
+            noteDiv.className = "note-box";
+            noteDiv.textContent = item.note;
+            inner.appendChild(noteDiv);
+          }
+
+          details.appendChild(inner);
+          card.appendChild(details);
+          card.dataset.searchText = (
+            `${exam.id} ${item.num} ${item.question} ${item.code ?? ""} ${JSON.stringify(item.options ?? {})} ${item.explain ?? ""} ${JSON.stringify(item.blanks ?? [])}`
+          ).toLowerCase();
+
+          list.appendChild(card);
+        }
+
+        sec.appendChild(list);
+        frag.appendChild(sec);
+      }
+
+      root.appendChild(frag);
+      statTotal.textContent = `${totalCount} câu / bài tập`;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const sec of root.querySelectorAll(".exam-section")) {
+        const examMatch = activeExam === "all" || sec.dataset.exam === activeExam;
+        let secVisible = 0;
+
+        for (const card of sec.querySelectorAll(".q-card")) {
+          const typeMatch = activeType === "all" || card.dataset.type === activeType;
+          const textMatch = !q || card.dataset.searchText.includes(q);
+          const show = examMatch && typeMatch && textMatch;
+          card.classList.toggle("is-hidden", !show);
+          if (show) {
+            secVisible++;
+            visibleCount++;
+          }
+        }
+
+        sec.classList.toggle("is-hidden", secVisible === 0);
+      }
+
+      statVisible.textContent = `Đang hiển thị: ${visibleCount}`;
+      emptyState.classList.toggle("is-hidden", visibleCount > 0);
+      syncToggleAllState();
+    }
+
+    function syncToggleAllState() {
+      const visibleDetails = Array.from(root.querySelectorAll(".q-card:not(.is-hidden) details.answer-box"));
+      const allOpen = visibleDetails.length > 0 && visibleDetails.every(d => d.open);
+      toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+    }
+
+    // Filter by exam
+    for (const btn of filterButtons) {
+      btn.addEventListener("click", () => {
+        activeExam = btn.dataset.filterExam;
+        for (const b of filterButtons) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        }
+        applyFilters();
+      });
+    }
+
+    // Filter by type
+    const TYPE_LABELS = { all: "Loại: Tất cả", mcq: "Loại: Trắc nghiệm", code: "Loại: Điền Code" };
+    const TYPE_ORDER = ["all", "mcq", "code"];
+    typeToggleBtn.addEventListener("click", () => {
+      const nextIdx = (TYPE_ORDER.indexOf(activeType) + 1) % TYPE_ORDER.length;
+      activeType = TYPE_ORDER[nextIdx];
+      typeToggleBtn.textContent = TYPE_LABELS[activeType];
+      applyFilters();
+    });
+
+    // Search
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      applyFilters();
+    });
+
+    // Self-check MCQ option click
+    root.addEventListener("click", (event) => {
+      const optBtn = event.target.closest(".opt-btn");
+      if (!optBtn) return;
+      const ul = optBtn.closest(".options-list");
+      const chosen = optBtn.dataset.optKey;
+      const correct = optBtn.dataset.correct;
+      for (const b of ul.querySelectorAll(".opt-btn")) {
+        delete b.dataset.state;
+        if (b.dataset.optKey === correct) {
+          b.dataset.state = "correct";
+        } else if (b.dataset.optKey === chosen && chosen !== correct) {
+          b.dataset.state = "wrong";
+        }
+      }
+    });
+
+    // Expand / Collapse all visible answers
+    toggleAllBtn.addEventListener("click", () => {
+      const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+      for (const d of root.querySelectorAll(".q-card:not(.is-hidden) details.answer-box")) {
+        d.open = expand;
+      }
+      syncToggleAllState();
+    });
+
+    root.addEventListener("toggle", (event) => {
+      if (event.target.matches("details.answer-box")) {
+        syncToggleAllState();
+      }
+    }, { capture: true });
+
+    // Theme toggle (2-state system/override model)
+    const themeToggle = document.getElementById("theme-toggle");
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getSystemScheme() {
+      return darkMq.matches ? "dark" : "light";
+    }
+
+    function getRenderedScheme() {
+      const val = metaScheme.content;
+      return (val === "light" || val === "dark") ? val : getSystemScheme();
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const target = getRenderedScheme() === "dark" ? "light" : "dark";
+      const system = getSystemScheme();
+      try {
+        if (target === system) {
+          localStorage.removeItem("color-scheme");
+          metaScheme.content = "light dark";
+        } else {
+          localStorage.setItem("color-scheme", target);
+          metaScheme.content = target;
+        }
+      } catch {
+        metaScheme.content = target === system ? "light dark" : target;
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "color-scheme") {
+        metaScheme.content = event.newValue ?? "light dark";
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
