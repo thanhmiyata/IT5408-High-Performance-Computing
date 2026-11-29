@@ -475,6 +475,44 @@
         border-color: transparent;
       }
 
+      .badge-essay {
+        background: color-mix(in srgb, #7c3aed 14%, transparent);
+        color: light-dark(#6d28d9, #c4b5fd);
+        border-color: transparent;
+      }
+
+      .cheat-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .cheat-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .cheat-card h3 {
+        font-size: 1.05rem;
+        color: var(--accent);
+      }
+
+      .cheat-list {
+        padding-inline-start: 1.25rem;
+        display: grid;
+        gap: 0.4rem;
+        font-size: 0.93rem;
+      }
+
+      .essay-points {
+        padding-inline-start: 1.25rem;
+        display: grid;
+        gap: 0.45rem;
+      }
+
       .q-title {
         font-size: 1rem;
         font-weight: 650;
@@ -749,7 +787,7 @@
       <div class="header-top">
         <div>
           <h1>Tổng hợp Đề thi &amp; Đáp án IT5408 — Tính toán hiệu năng cao</h1>
-          <p class="subtitle">Trích xuất đầy đủ từ 24 file ảnh (21 ảnh duy nhất) và 2 tài liệu tổng hợp (<code>HPC_Tong_hop_Tieng_Viet.docx</code>, <code>On_tap_IT4130E_song_ngu.docx</code>) trong thư mục <code>old-exam/</code>.</p>
+          <p class="subtitle">Trích xuất đầy đủ từ đề thi cũ (24 ảnh &amp; 2 file DOCX) trong <code>old-exam/</code> + Phần <strong>Kiến thức trọng tâm &amp; Đề ôn tập mở rộng</strong> theo cấu trúc mới (40 MCQ + 1 Tự luận ngắn).</p>
         </div>
         <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện sáng hoặc tối">
           <span class="label-dark">🌙 Giao diện tối</span>
@@ -757,10 +795,10 @@
         </button>
       </div>
       <div class="stats-row" aria-label="Thống kê ngân hàng đề">
-        <span class="stat-pill">4 bộ đề thi</span>
+        <span class="stat-pill">4 đề thi cũ + 1 bộ mở rộng mới</span>
         <span class="stat-pill" id="stat-total">0 câu hỏi</span>
         <span class="stat-pill" id="stat-visible">Đang hiển thị: 0</span>
-        <span class="stat-pill">Trắc nghiệm &amp; Điền code CUDA / MPI / OpenMP</span>
+        <span class="stat-pill">C++ Thread · OpenMP · MPI · CUDA · Giải thuật</span>
       </div>
     </div>
   </header>
@@ -773,6 +811,7 @@
         <button type="button" class="chip" data-filter-exam="de2" aria-pressed="false">Đề 2 (25 MCQ + 2 Code)</button>
         <button type="button" class="chip" data-filter-exam="de3" aria-pressed="false">Đề 3 (HPC.1)</button>
         <button type="button" class="chip" data-filter-exam="de4" aria-pressed="false">Đề 4 (20222 + OpenMP)</button>
+        <button type="button" class="chip" data-filter-exam="de5" aria-pressed="false">Đề mới (40 MCQ + 5 Tự luận)</button>
       </div>
 
       <div class="action-group">
@@ -796,12 +835,74 @@
       <a href="#de2">Đề 2 (MISD + CentralDiff + Gather)</a>
       <a href="#de3">Đề 3 (HPC.1.png)</a>
       <a href="#de4">Đề 4 (Cuối kỳ 20222 &amp; OpenMP)</a>
+      <a href="#de5">Đề mở rộng mới (40 MCQ + 5 Tự luận)</a>
+      <a href="#cheat-sheet">Kiến thức trọng tâm mới</a>
       <a href="#reference-formulas">Công thức bổ sung (LBM)</a>
       <a href="#image-mapping">Bảng đối chiếu nguồn</a>
     </nav>
 
     <div id="questions-root"></div>
     <p class="empty-state is-hidden" id="empty-state">Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</p>
+
+    <section class="exam-section" id="cheat-sheet" aria-labelledby="cheat-heading">
+      <div class="section-header">
+        <h2 id="cheat-heading">Kiến thức trọng tâm &amp; Cập nhật mới (theo đề cương mở rộng)</h2>
+        <p class="section-meta">Tóm tắt định nghĩa, đặc điểm, so sánh và API cập nhật mới nhất cho 5 mảng: <strong>C++ Thread</strong>, <strong>OpenMP</strong>, <strong>MPI</strong>, <strong>CUDA</strong> và <strong>Giải thuật song song (Chương 7–12)</strong>.</p>
+      </div>
+      <div class="cheat-grid">
+        <article class="cheat-card">
+          <h3>1. C++ Thread &amp; Concurrency (C++11 → C++20)</h3>
+          <ul class="cheat-list">
+            <li><strong><code>std::thread</code> vs <code>std::jthread</code> (C++20):</strong> <code>std::thread</code> bắt buộc gọi <code>.join()</code> hoặc <code>.detach()</code> trước khi bị hủy, nếu không sẽ gọi <code>std::terminate()</code> gây crash. <code>std::jthread</code> tự động <code>.join()</code> theo cơ chế RAII và hỗ trợ hủy luồng hợp tác qua <code>std::stop_token</code>.</li>
+            <li><strong>Truyền tham số cho luồng:</strong> Mặc định <code>std::thread</code> sao chép (copy) tham số; muốn truyền tham chiếu thật phải bọc bằng <code>std::ref(x)</code>.</li>
+            <li><strong>Đồng bộ &amp; Tránh Deadlock:</strong> <code>std::mutex</code> dùng với <code>std::lock_guard</code> (khóa đơn giản theo scope), <code>std::unique_lock</code> (linh hoạt, hỗ trợ <code>unlock()</code> sớm và bắt buộc khi dùng với <code>std::condition_variable::wait()</code>), và <code>std::scoped_lock(m1, m2)</code> (C++17, khóa nhiều mutex đồng thời không gây deadlock).</li>
+            <li><strong><code>std::atomic&lt;T&gt;</code>:</strong> Thao tác nguyên tử (lock-free nếu phần cứng hỗ trợ), tránh data race cho biến đếm/cờ hiệu quả hơn mutex.</li>
+            <li><strong>Bất đồng bộ &amp; Parallel STL:</strong> <code>std::async(std::launch::async, fn)</code> trả về <code>std::future&lt;T&gt;</code>; gọi <code>.get()</code> để nhận kết quả (chỉ gọi 1 lần) hoặc dùng <code>std::shared_future</code>. C++17 bổ sung <code>#include &lt;execution&gt;</code> với <code>std::execution::par</code> / <code>par_unseq</code> cho các thuật toán STL (<code>std::sort</code>, <code>std::reduce</code>, <code>std::transform_reduce</code>).</li>
+          </ul>
+        </article>
+
+        <article class="cheat-card">
+          <h3>2. OpenMP Cập nhật (3.x → 4.5 / 5.x)</h3>
+          <ul class="cheat-list">
+            <li><strong>Phạm vi biến &amp; Reduction:</strong> Biến khai báo trước vùng song song mặc định <code>shared</code>; biến khai báo bên trong thân khối <code>parallel</code> mặc định <code>private</code>; biến chỉ số vòng lặp <code>#pragma omp for</code> mặc định là <code>private</code>. Dùng <code>reduction(op:var)</code> để tính tổng/tích/min/max an toàn, tránh race condition và false sharing.</li>
+            <li><strong><code>schedule(type, chunk)</code>:</strong> <code>static</code> (chia trước khi chạy, overhead thấp, hợp vòng lặp đều nhau), <code>dynamic</code> (cấp động từng chunk khi rảnh, hợp tải không đều), <code>guided</code> (chunk giảm dần về kích thước tối thiểu), <code>auto</code> (để compiler/runtime tự chọn).</li>
+            <li><strong>Tối ưu đồng bộ:</strong> <code>#pragma omp critical</code> (khóa vùng lệnh bất kỳ bằng mutex ngầm), <code>#pragma omp atomic</code> (tận dụng lệnh phần cứng cho phép gán/cộng đơn giản — nhanh hơn <code>critical</code>), <code>nowait</code> (bỏ barrier ngầm ở cuối <code>for</code>/<code>sections</code>), <code>collapse(k)</code> (gộp <code>k</code> vòng lặp lồng nhau thành 1 không gian lặp phẳng để tăng độ song song).</li>
+            <li><strong>OpenMP hiện đại (Tasking, SIMD, Offloading):</strong> <code>#pragma omp task</code> + <code>#pragma omp taskwait</code> cho cấu trúc đệ quy/cây/đồ thị không đều (thường gọi bên trong vùng <code>single</code>); <code>#pragma omp simd</code> vector hóa vòng lặp; <code>#pragma omp target teams distribute parallel for map(to:...) map(from:...)</code> đẩy tính toán sang GPU/accelerator.</li>
+          </ul>
+        </article>
+
+        <article class="cheat-card">
+          <h3>3. MPI Cập nhật (MPI-2 → MPI-3 / MPI-4)</h3>
+          <ul class="cheat-list">
+            <li><strong>Tránh Deadlock với Point-to-Point:</strong> Gọi <code>MPI_Send</code> rồi <code>MPI_Recv</code> đối xứng giữa 2 rank có thể gây deadlock nếu thông điệp vượt quá eager buffer. Khắc phục bằng: đảo thứ tự Send/Recv theo rank chẵn–lẻ, dùng <code>MPI_Sendrecv()</code>, hoặc dùng cặp bất đồng bộ <code>MPI_Isend</code> + <code>MPI_Irecv</code> + <code>MPI_Waitall()</code> (cho phép chồng lấp tính toán và truyền thông).</li>
+            <li><strong>Collectives nâng cao:</strong> <code>MPI_Bcast</code> (1→all), <code>MPI_Scatter/Gather</code> (chia/gom đều), <code>MPI_Scatterv/Gatherv</code> (chia/gom không đều theo <code>counts[]</code> &amp; <code>displs[]</code>), <code>MPI_Reduce</code> (gom về 1 root), <code>MPI_Allreduce</code> (gom và phát kết quả cho mọi rank), <code>MPI_Allgather</code>, <code>MPI_Alltoall</code>.</li>
+            <li><strong>MPI-3 (Tính năng mới trọng tâm):</strong> <strong>Non-blocking Collectives</strong> (<code>MPI_Ibcast</code>, <code>MPI_Iallreduce</code>... trả về <code>MPI_Request</code>), <strong>One-Sided Communication / RMA</strong> (truy cập bộ nhớ từ xa không cần bên kia gọi <code>Recv</code>: <code>MPI_Win_create</code>, <code>MPI_Win_fence</code>, <code>MPI_Put</code>, <code>MPI_Get</code>, <code>MPI_Accumulate</code>), và <strong>Shared-Memory Windows</strong> (<code>MPI_Win_allocate_shared</code> giúp các rank trên cùng node vật lý dùng chung RAM trực tiếp, hỗ trợ mô hình lai MPI+Shared Memory).</li>
+            <li><strong>MPI-4 (Mới nhất):</strong> <strong>Large-count APIs</strong> (hậu tố <code>_c</code> dùng <code>MPI_Count</code> 64-bit vượt giới hạn <code>int</code> 2 tỷ phần tử), <strong>Sessions Model</strong> (<code>MPI_Session_init</code> thay thế mô hình khởi tạo toàn cục truyền thống), và <strong>Partitioned Communication</strong> (<code>MPI_Psend_init</code> / <code>MPI_Precv_init</code> phối hợp tốt với OpenMP/multithreading).</li>
+          </ul>
+        </article>
+
+        <article class="cheat-card">
+          <h3>4. CUDA Hiện đại &amp; Tối ưu Hiệu năng GPU</h3>
+          <ul class="cheat-list">
+            <li><strong>Kiến trúc thực thi SIMT &amp; Warp:</strong> GPU thực thi theo đơn vị <strong>Warp = 32 threads</strong>. Nếu các thread trong cùng một warp rẽ nhánh khác nhau (<code>if/else</code>), GPU phải chạy tuần tự từng nhánh gọi là <strong>Warp Divergence</strong> làm giảm thông lượng. Chỉ số <strong>Occupancy</strong> đo tỷ lệ số warp đang hoạt động so với tối đa mà SM hỗ trợ (bị giới hạn bởi số registers/thread, shared memory/block và max threads/block).</li>
+            <li><strong>Phân cấp bộ nhớ &amp; Tối ưu băng thông:</strong>
+              <em>Registers</em> (nhanh nhất, riêng từng thread) → <em>Shared Memory</em> (on-chip, chia sẻ trong 1 block; cần tránh <strong>Bank Conflicts</strong> — xảy ra khi nhiều thread trong cùng warp truy cập khác địa chỉ nhưng rơi vào cùng một memory bank trong 32 banks) → <em>Global Memory</em> (chậm, dung lượng lớn; cần <strong>Memory Coalescing</strong> — các thread liền kề trong warp truy cập các ô nhớ liên tiếp nhau để gộp thành ít giao dịch bộ nhớ nhất) → <em>Constant / Texture Memory</em> (read-only, có cache).</li>
+            <li><strong>Unified Memory, Streams &amp; Đồng bộ mới:</strong> <code>cudaMallocManaged()</code> cấp phát bộ nhớ thống nhất tự động di chuyển trang giữa CPU và GPU (tiện lợi nhưng có thể phát sinh page-fault overhead). <strong>CUDA Streams</strong> (<code>cudaStream_t</code>) + <code>cudaMemcpyAsync</code> (trên pinned host memory <code>cudaMallocHost</code>) cho phép chạy song song nhiều kernel và chồng lấp copy dữ liệu với tính toán.</li>
+            <li><strong>Tính năng mới (CUDA 9 → 12+):</strong> <strong>Cooperative Groups</strong> (<code>cooperative_groups::this_grid().sync()</code> cho phép đồng bộ toàn Grid, linh hoạt hơn <code>__syncthreads()</code> vốn chỉ đồng bộ trong 1 block), <strong>CUDA Graphs</strong> (đóng gói chuỗi kernel + memcpy thành đồ thị thực thi 1 lần để giảm chi phí CPU launch overhead), <strong>Tensor Cores</strong> (tăng tốc phép nhân-cộng ma trận hỗn hợp độ chính xác cho AI/HPC) và <strong>Dynamic Parallelism</strong> (kernel tự gọi kernel con trên GPU).</li>
+          </ul>
+        </article>
+
+        <article class="cheat-card">
+          <h3>5. Các vấn đề &amp; Giải thuật Song song (Chương 7–12)</h3>
+          <ul class="cheat-list">
+            <li><strong>False Sharing (Chia sẻ giả):</strong> Xảy ra trên Shared Memory khi nhiều core cập nhật các biến <em>độc lập</em> nhưng nằm chung trên một <strong>Cache Line</strong> (thường 64 bytes), khiến giao thức cache coherence liên tục vô hiệu hóa cache của các core khác. Khắc phục: dùng biến cục bộ / <code>reduction</code> hoặc chèn padding (<code>alignas(64)</code>).</li>
+            <li><strong>Định luật Amdahl vs Gustafson:</strong> Amdahl (Strong Scaling — kích thước bài toán cố định): <code>S(P) = 1 / [(1 − f) + f / P] ≤ 1 / (1 − f)</code>. Gustafson (Weak Scaling — kích thước bài toán tăng theo <code>P</code>, giữ thời gian không đổi): <code>S(P) = P − α(P − 1) = (1 − α) + αP</code> (với <code>α</code> là phần song song).</li>
+            <li><strong>Reduction &amp; Prefix Sum (Scan):</strong> Tree-based Reduction giảm thời gian từ <code>O(N)</code> xuống <code>O(log N)</code> với <code>N</code> bộ xử lý. Với Prefix Sum: thuật toán <strong>Hillis-Steele</strong> có Span <code>O(log N)</code> nhưng Work <code>O(N log N)</code>; thuật toán <strong>Blelloch</strong> (2 pha: Up-sweep reduce + Down-sweep) đạt Span <code>O(log N)</code> và tối ưu Work <code>O(N)</code>.</li>
+            <li><strong>Sắp xếp, Ma trận &amp; Đồ thị song song:</strong> <em>Odd-Even Transposition Sort</em> (<code>O(N)</code> bước trên <code>N</code> PEs), <em>Bitonic Sort</em> (mạng sắp xếp độc lập dữ liệu với độ sâu <code>O(log² N)</code>, rất hợp GPU/CUDA), <em>Nhân ma trận</em> (<strong>Cannon</strong> / <strong>Fox</strong> trên lưới 2D của MPI hoặc <strong>Shared-Memory Tiling</strong> trên CUDA để giảm truy cập Global Memory), <em>Đồ thị</em> (Level-synchronous Parallel BFS dễ mất cân bằng tải trên đồ thị bất đối xứng; Floyd-Warshall song song hóa hai vòng lặp <code>(i, j)</code> ở mỗi bước <code>k</code>).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
     <section class="exam-section" id="reference-formulas" aria-labelledby="formula-heading">
       <div class="section-header">
@@ -2445,6 +2546,587 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
             ]
           }
         ]
+      },
+      {
+        id: "de5",
+        title: "Đề Ôn Tập Mở Rộng (Cấu trúc mới: 40 MCQ + 5 Tự luận ngắn mẫu)",
+        meta: "Bộ câu hỏi biên soạn bám sát định hướng đề kết thúc mới: phủ toàn bộ 12 chương & cập nhật mới về C++ Thread, OpenMP 4.5/5.x, MPI-3/4, CUDA hiện đại (không lẫn với 4 đề thi thật cũ).",
+        items: [
+          {
+            num: "Q1 (C++ Thread)", type: "mcq",
+            question: "Điều gì xảy ra nếu một đối tượng std::thread đang chạy (joinable) bị hủy (ra khỏi scope) mà chưa gọi .join() hoặc .detach()?",
+            options: {
+              A: "Hệ điều hành tự động gọi join() để đợi luồng kết thúc an toàn.",
+              B: "Luồng tự động chuyển sang chế độ detach và tiếp tục chạy ngầm.",
+              C: "Hàm hủy ~thread() gọi std::terminate() làm chương trình kết thúc bất thường (crash).",
+              D: "Trình biên dịch báo lỗi compile-time không cho phép biên dịch."
+            },
+            answer: "C",
+            explain: "Theo chuẩn C++11, hàm hủy của std::thread kiểm tra joinable(); nếu vẫn true sẽ gọi std::terminate(). Từ C++20, std::jthread giải quyết vấn đề này bằng cách tự động join() khi bị hủy."
+          },
+          {
+            num: "Q2 (C++ Thread)", type: "mcq",
+            question: "Điểm khác biệt chính của std::jthread (C++20) so với std::thread (C++11) là gì?",
+            options: {
+              A: "std::jthread chỉ chạy được trên GPU thông qua CUDA.",
+              B: "std::jthread tự động join khi bị hủy (RAII) và hỗ trợ hủy luồng hợp tác qua std::stop_token.",
+              C: "std::jthread tự động khóa mọi biến toàn cục bằng mutex.",
+              D: "std::jthread không cho phép truyền tham số vào hàm luồng."
+            },
+            answer: "B",
+            explain: "std::jthread (joining thread) trong C++20 bổ sung hai tính năng lớn: tự động gọi join() trong destructor và tích hợp sẵn std::stop_source / std::stop_token."
+          },
+          {
+            num: "Q3 (C++ Thread)", type: "mcq",
+            question: "Để truyền biến int x theo tham chiếu thật sự (không bị copy giá trị) vào std::thread t(func, ...), ta phải viết như thế nào?",
+            options: {
+              A: "std::thread t(func, &x);",
+              B: "std::thread t(func, std::ref(x));",
+              C: "std::thread t(func, std::move(x));",
+              D: "std::thread t(func, x); (C++ tự hiểu qua chữ ký hàm func)"
+            },
+            answer: "B",
+            explain: "Constructor của std::thread luôn lưu bản sao/move các đối số theo giá trị trước khi chuyển cho luồng mới; muốn truyền tham chiếu (int&) phải dùng std::ref(x)."
+          },
+          {
+            num: "Q4 (C++ Thread)", type: "mcq",
+            question: "Trong lập trình C++ đa luồng, công cụ nào cho phép khóa đồng thời 2 mutex m1 và m2 theo chuẩn RAII mà không bao giờ gây deadlock dù các luồng gọi khác thứ tự?",
+            options: {
+              A: "Gọi lần lượt m1.lock(); m2.lock();",
+              B: "Dùng hai std::lock_guard<std::mutex> tách rời g1(m1); g2(m2);",
+              C: "std::scoped_lock lock(m1, m2);",
+              D: "Gọi m1.try_lock() trong vòng lặp vô hạn."
+            },
+            answer: "C",
+            explain: "std::scoped_lock (C++17) áp dụng thuật toán tránh deadlock để chiếm tất cả các mutex cùng lúc và tự động mở khóa khi ra khỏi scope."
+          },
+          {
+            num: "Q5 (C++ Thread)", type: "mcq",
+            question: "Khi sử dụng std::condition_variable::wait(lock, predicate), tại sao bắt buộc phải truyền std::unique_lock thay vì std::lock_guard?",
+            options: {
+              A: "Vì std::lock_guard không hỗ trợ khóa std::mutex.",
+              B: "Vì wait() cần tạm thời mở khóa (unlock) mutex khi đưa luồng vào trạng thái ngủ và khóa lại (lock) khi được đánh thức.",
+              C: "Vì std::unique_lock tự động sửa lỗi data race mà không cần mutex.",
+              D: "Vì std::lock_guard đã bị loại bỏ từ C++17."
+            },
+            answer: "B",
+            explain: "std::lock_guard chỉ khóa lúc tạo và mở lúc hủy; trong khi wait() phải unlock mutex để luồng khác có thể thay đổi điều kiện và gọi notify, rồi lock lại trước khi trả về."
+          },
+          {
+            num: "Q6 (C++ Thread)", type: "mcq",
+            question: "Đoạn mã sau có an toàn nếu 10 luồng C++ cùng chạy hàm inc() 1000 lần? Kết quả mong đợi của count là bao nhiêu?",
+            code: `int count = 0; // không phải std::atomic<int>
+void inc() {
+    for (int i = 0; i < 1000; ++i) count++;
+}`,
+            options: {
+              A: "An toàn tuyệt đối, count luôn bằng 10000.",
+              B: "Không an toàn (Data Race / Undefined Behavior), giá trị count thường nhỏ hơn 10000.",
+              C: "Chương trình sẽ bị deadlock vĩnh viễn.",
+              D: "C++ tự biến count thành atomic khi dùng với std::thread."
+            },
+            answer: "B",
+            explain: "Phép toán count++ gồm 3 bước (đọc – tăng – ghi) không nguyên tử. Nhiều luồng truy cập đồng thời gây Data Race; cần dùng std::atomic<int> hoặc std::mutex."
+          },
+          {
+            num: "Q7 (C++ Thread)", type: "mcq",
+            question: "Về std::async và std::future trong C++, phát biểu nào sau đây ĐÚNG?",
+            options: {
+              A: "Gọi future.get() nhiều lần trên cùng một std::future sẽ trả về cùng một kết quả hợp lệ.",
+              B: "Nếu truyền chính sách std::launch::deferred, tác vụ có thể chỉ thực thi lười (lazy) trên chính luồng gọi khi .get() hoặc .wait() được gọi.",
+              C: "std::future không thể truyền ngoại lệ (exception) từ luồng con về luồng gọi.",
+              D: "std::async luôn luôn tạo ra một luồng hệ điều hành mới bất kể tham số launch policy."
+            },
+            answer: "B",
+            explain: "std::future::get() chỉ gọi được 1 lần (lần 2 ném ngoại lệ; muốn nhiều lần phải dùng std::shared_future). Với std::launch::deferred, hàm chạy trì hoãn tại thời điểm gọi get()/wait()."
+          },
+          {
+            num: "Q8 (C++ Thread)", type: "mcq",
+            question: "Trong C++17 Parallel Algorithms (#include <execution>), chính sách thực thi std::execution::par_unseq cho phép điều gì?",
+            options: {
+              A: "Chỉ chạy tuần tự trên 1 luồng duy nhất.",
+              B: "Cho phép thuật toán vừa chạy song song trên nhiều luồng vừa được phép vector hóa (SIMD / xen kẽ lệnh trên cùng luồng).",
+              C: "Tự động phân phối dữ liệu qua mạng giống MPI.",
+              D: "Bắt buộc hàm callback phải tự gọi std::mutex::lock() mới chạy được."
+            },
+            answer: "B",
+            explain: "par_unseq (parallel unsequenced) cho phép thực thi đa luồng và vector hóa SIMD; do có thể xen kẽ trên cùng 1 luồng nên tránh dùng mutex bên trong hàm callback của par_unseq để không tự deadlock."
+          },
+          {
+            num: "Q9 (OpenMP mới)", type: "mcq",
+            question: "Trong OpenMP, mệnh đề nào nên dùng trong vòng lặp song song có chi phí mỗi lần lặp không đều nhau (ví dụ: vòng lặp tam giác hoặc xử lý thưa)?",
+            options: {
+              A: "schedule(static)",
+              B: "schedule(dynamic) hoặc schedule(guided)",
+              C: "nowait",
+              D: "default(none)"
+            },
+            answer: "B",
+            explain: "schedule(static) chia đều số lần lặp từ đầu nên dễ mất cân bằng tải khi thời gian xử lý mỗi phần tử khác nhau; schedule(dynamic) và guided phân phối động giúp các luồng rảnh nhận thêm việc."
+          },
+          {
+            num: "Q10 (OpenMP mới)", type: "mcq",
+            question: "So sánh #pragma omp atomic và #pragma omp critical trong OpenMP, nhận định nào ĐÚNG?",
+            options: {
+              A: "atomic áp dụng được cho mọi khối lệnh phức tạp (nhiều dòng if/else, gọi hàm).",
+              B: "atomic thường nhanh hơn critical cho các phép cập nhật đơn giản (như x += a; x++;) vì tận dụng trực tiếp lệnh nguyên tử phần cứng.",
+              C: "critical không cần khóa đồng bộ nên có tốc độ nhanh hơn atomic.",
+              D: "Cả hai đều ép toàn bộ chương trình chạy trên 1 CPU từ đầu đến cuối."
+            },
+            answer: "B",
+            explain: "atomic chỉ áp dụng cho một câu lệnh gán/cập nhật biểu thức đơn giản lên một ô nhớ nhưng tận dụng phần cứng nên overhead rất thấp; critical bảo vệ được cả khối lệnh phức tạp nhưng tốn chi phí lock."
+          },
+          {
+            num: "Q11 (OpenMP mới)", type: "mcq",
+            question: "Mệnh đề collapse(2) trong #pragma omp parallel for collapse(2) có tác dụng gì?",
+            options: {
+              A: "Chỉ song song hóa vòng lặp bên trong cùng, giữ vòng ngoài tuần tự.",
+              B: "Gộp 2 vòng lặp lồng nhau thành một không gian lặp duy nhất để chia đều hơn cho nhiều luồng.",
+              C: "Giảm số luồng OpenMP xuống còn 2 luồng.",
+              D: "Xóa bỏ hoàn toàn biến cục bộ trong vòng lặp."
+            },
+            answer: "B",
+            explain: "collapse(2) làm phẳng 2 vòng lặp hoàn hảo lồng nhau kích thước M × N thành 1 vòng lặp độ dài M*N, rất hữu ích khi M nhỏ hơn số luồng."
+          },
+          {
+            num: "Q12 (OpenMP mới)", type: "mcq",
+            question: "Trong mô hình OpenMP Tasking (OpenMP 3.0+), tại sao thường bọc vòng tạo #pragma omp task trong #pragma omp single?",
+            options: {
+              A: "Vì #pragma omp task không thể chạy nếu thiếu #pragma omp single.",
+              B: "Để chỉ 1 luồng sinh ra các task vào hàng đợi chung, tránh việc tất cả các luồng cùng sinh lặp lại các task giống hệt nhau.",
+              C: "Để tắt hoàn toàn đa luồng và chạy tuần tự.",
+              D: "Vì mỗi task bắt buộc phải chạy trên đúng master thread."
+            },
+            answer: "B",
+            explain: "Nếu không có single bên trong vùng parallel, cả P luồng sẽ đều tạo ra cùng một tập task (gây nhân bản công việc lên P lần). Đặt single để 1 luồng sinh task còn các luồng khác rảnh tay thực thi các task đó."
+          },
+          {
+            num: "Q13 (OpenMP mới)", type: "mcq",
+            question: "Chỉ thị #pragma omp taskwait khác gì so với #pragma omp barrier?",
+            options: {
+              A: "taskwait chỉ đợi các task con trực tiếp do task hiện tại sinh ra hoàn thành, còn barrier đợi toàn bộ các luồng trong team.",
+              B: "taskwait dùng cho GPU, barrier dùng cho MPI.",
+              C: "barrier chỉ đợi 1 task đầu tiên xong là đi tiếp.",
+              D: "Hai chỉ thị hoàn toàn giống nhau về ngữ nghĩa."
+            },
+            answer: "A",
+            explain: "taskwait đồng bộ ở mức tác vụ con trực hệ (child tasks) của luồng/tác vụ đang gọi, thường dùng trong các thuật toán đệ quy chia để trị như Fibonacci, Quicksort, duyệt cây."
+          },
+          {
+            num: "Q14 (OpenMP mới)", type: "mcq",
+            question: "Trong OpenMP 4.5/5.x, chỉ thị nào dùng để đẩy một vùng tính toán (offload) từ CPU (Host) sang GPU/Accelerator (Device)?",
+            options: {
+              A: "#pragma omp parallel for",
+              B: "#pragma omp target",
+              C: "#pragma omp master",
+              D: "#pragma omp flush"
+            },
+            answer: "B",
+            explain: "#pragma omp target (thường đi kèm teams distribute parallel for và map(to:/from:/tofrom:)) là cơ chế offloading thiết bị của OpenMP hiện đại."
+          },
+          {
+            num: "Q15 (OpenMP mới)", type: "mcq",
+            question: "Điều gì xảy ra trong đoạn code OpenMP dưới đây? (sum khởi tạo = 10 trước vùng song song, chạy với 4 threads)",
+            code: `int sum = 10;
+#pragma omp parallel for reduction(+:sum)
+for (int i = 0; i < 4; i++) {
+    sum += 1;
+}`,
+            options: {
+              A: "sum = 4 (giá trị ban đầu 10 bị ghi đè thành 0).",
+              B: "sum = 14 (mỗi luồng khởi tạo bản sao cục bộ bằng 0, cộng xong mới gộp vào giá trị ban đầu 10).",
+              C: "sum = 44 (mỗi luồng copy giá trị 10 vào bản sao riêng).",
+              D: "Bị Data Race nên kết quả ngẫu nhiên."
+            },
+            answer: "B",
+            explain: "Với reduction(+:sum), mỗi luồng giữ bản sao cục bộ khởi tạo theo phần tử đơn vị của phép toán (+ là 0). Kết thúc vùng song song, OpenMP cộng tất cả bản sao vào giá trị gốc của sum: 10 + 4 = 14."
+          },
+          {
+            num: "Q16 (OpenMP mới)", type: "mcq",
+            question: "Chỉ thị #pragma omp simd trong OpenMP 4.0+ nhằm mục đích gì?",
+            options: {
+              A: "Tạo nhiều tiến trình qua mạng giống MPI.",
+              B: "Gợi ý/ép trình biên dịch vector hóa vòng lặp để thực hiện cùng lệnh trên thanh ghi vector (AVX/NEON) của một nhân CPU.",
+              C: "Khóa biến toàn cục tránh race condition.",
+              D: "Tắt cơ chế tối ưu hóa của trình biên dịch."
+            },
+            answer: "B",
+            explain: "#pragma omp simd khai thác song song mức dữ liệu (vectorization) ngay trong 1 nhân CPU thông qua các thanh ghi SIMD."
+          },
+          {
+            num: "Q17 (MPI mới)", type: "mcq",
+            question: "Cho 2 tiến trình rank 0 và rank 1 cùng chạy đoạn code sau với mảng lớn (10 triệu phần tử). Nguy cơ lớn nhất là gì?",
+            code: `// Cả rank 0 và rank 1 đều gọi:
+MPI_Send(sendbuf, 10000000, MPI_INT, 1 - rank, 0, MPI_COMM_WORLD);
+MPI_Recv(recvbuf, 10000000, MPI_INT, 1 - rank, 0, MPI_COMM_WORLD, &status);`,
+            options: {
+              A: "Tăng tốc độ truyền lên gấp đôi.",
+              B: "Deadlock (treo vĩnh viễn) vì thông điệp lớn vượt ngưỡng eager buffer nên cả hai MPI_Send đều bị chặn chờ bên kia gọi MPI_Recv.",
+              C: "MPI tự động đổi MPI_Send thành MPI_Bcast.",
+              D: "Lỗi biên dịch do tag bằng 0."
+            },
+            answer: "B",
+            explain: "Với thông điệp lớn, giao thức rendezvous buộc MPI_Send chờ tới khi bên nhận gọi MPI_Recv. Cả 2 cùng đứng ở MPI_Send dẫn đến Deadlock. Khắc phục bằng MPI_Sendrecv hoặc MPI_Isend/MPI_Irecv."
+          },
+          {
+            num: "Q18 (MPI mới)", type: "mcq",
+            question: "Hàm nào trong MPI thực hiện đồng thời việc gửi dữ liệu đi và nhận dữ liệu về trong một lời gọi an toàn, tránh deadlock khi trao đổi biên (Halo Exchange)?",
+            options: {
+              A: "MPI_Bcast",
+              B: "MPI_Sendrecv",
+              C: "MPI_Scatter",
+              D: "MPI_Barrier"
+            },
+            answer: "B",
+            explain: "MPI_Sendrecv (hoặc cặp MPI_Isend + MPI_Irecv + MPI_Waitall) là giải pháp chuẩn để trao đổi dữ liệu hai chiều giữa các tiến trình láng giềng mà không bị deadlock."
+          },
+          {
+            num: "Q19 (MPI mới)", type: "mcq",
+            question: "Sự khác biệt giữa MPI_Reduce và MPI_Allreduce là gì?",
+            options: {
+              A: "MPI_Reduce trả kết quả gom được cho duy nhất một tiến trình gốc (root), còn MPI_Allreduce trả kết quả cho tất cả các tiến trình trong communicator.",
+              B: "MPI_Allreduce chỉ tính được phép nhân, còn MPI_Reduce chỉ tính được phép cộng.",
+              C: "MPI_Reduce chạy trên GPU, MPI_Allreduce chạy trên CPU.",
+              D: "MPI_Allreduce không yêu cầu tất cả tiến trình cùng gọi hàm."
+            },
+            answer: "A",
+            explain: "MPI_Allreduce tương đương về mặt ngữ nghĩa với MPI_Reduce về root rồi MPI_Bcast kết quả đó ra cho toàn bộ communicator."
+          },
+          {
+            num: "Q20 (MPI mới)", type: "mcq",
+            question: "Khi các tiến trình cần nhận số lượng phần tử KHÁC NHAU từ rank 0 (ví dụ khi kích thước mảng N không chia hết cho số tiến trình), ta dùng hàm tập thể nào?",
+            options: {
+              A: "MPI_Scatter",
+              B: "MPI_Scatterv",
+              C: "MPI_Bcast",
+              D: "MPI_Reduce"
+            },
+            answer: "B",
+            explain: "Hậu tố 'v' (vector/variable) trong MPI_Scatterv và MPI_Gatherv cho phép truyền mảng sendcounts[] và displs[] để chia/gom các đoạn có kích thước không đều."
+          },
+          {
+            num: "Q21 (MPI mới)", type: "mcq",
+            question: "Trong chuẩn MPI-3, mô hình truyền thông một phía (One-sided Communication / RMA) sử dụng các hàm chính nào?",
+            options: {
+              A: "MPI_Send và MPI_Recv",
+              B: "MPI_Win_create / MPI_Put / MPI_Get / MPI_Win_fence",
+              C: "MPI_Bcast và MPI_Gather",
+              D: "MPI_Init_thread và MPI_Finalize"
+            },
+            answer: "B",
+            explain: "RMA (Remote Memory Access) cho phép một tiến trình đọc (MPI_Get) hoặc ghi (MPI_Put) trực tiếp vào cửa sổ bộ nhớ (MPI_Win) của tiến trình khác mà tiến trình kia không cần gọi lệnh Recv."
+          },
+          {
+            num: "Q22 (MPI mới)", type: "mcq",
+            question: "Lợi ích chính của các hàm tập thể bất đồng bộ trong MPI-3 (như MPI_Iallreduce, MPI_Ibcast) là gì?",
+            options: {
+              A: "Loại bỏ hoàn toàn nhu cầu đồng bộ MPI_Wait.",
+              B: "Cho phép chồng lấp thời gian tính toán cục bộ với thời gian truyền thông tập thể (Communication-Computation Overlap).",
+              C: "Cho phép chỉ 1 tiến trình gọi hàm tập thể mà các tiến trình khác không cần gọi.",
+              D: "Tự động chuyển bộ nhớ phân tán thành bộ nhớ dùng chung."
+            },
+            answer: "B",
+            explain: "Các hàm MPI_I* (Non-blocking collectives) trả về MPI_Request ngay lập tức để CPU có thể tính toán phần độc lập trong khi mạng đang thực hiện thao tác tập thể, sau đó mới gọi MPI_Wait."
+          },
+          {
+            num: "Q23 (MPI mới)", type: "mcq",
+            question: "Tính năng mới nào của MPI-3 giúp các tiến trình MPI nằm trên cùng một máy chủ vật lý (cùng node) chia sẻ trực tiếp RAM mà không cần copy thông điệp qua mạng/IPC?",
+            options: {
+              A: "MPI_Comm_split_type(MPI_COMM_TYPE_SHARED) kết hợp MPI_Win_allocate_shared",
+              B: "MPI_Send với tag = -1",
+              C: "MPI_Bcast với root = 0",
+              D: "MPI_Abort"
+            },
+            answer: "A",
+            explain: "MPI-3 Shared Memory Windows cho phép phát hiện các rank trên cùng node và cấp phát cửa sổ RAM dùng chung, kết hợp ưu điểm của MPI và Shared Memory."
+          },
+          {
+            num: "Q24 (MPI mới)", type: "mcq",
+            question: "Chuẩn MPI-4 giới thiệu các phiên bản hàm có hậu tố _c (ví dụ MPI_Send_c, MPI_Bcast_c) và kiểu MPI_Count nhằm giải quyết hạn chế gì của MPI cũ?",
+            options: {
+              A: "Giới hạn kích thước số phần tử truyền nhận theo kiểu int 32-bit (~2 tỷ phần tử).",
+              B: "Cho phép biên dịch code MPI bằng trình biên dịch Python.",
+              C: "Thay thế hoàn toàn ngôn ngữ C bằng Java.",
+              D: "Xóa bỏ yêu cầu gọi MPI_Finalize."
+            },
+            answer: "A",
+            explain: "MPI-4 bổ sung Large-Count APIs dùng MPI_Count (số nguyên lớn 64-bit) giúp truyền nhận hơn 2^31 phần tử trong một lần gọi, cùng với Sessions Model và Partitioned Communication."
+          },
+          {
+            num: "Q25 (CUDA mới)", type: "mcq",
+            question: "Trong kiến trúc GPU NVIDIA CUDA, một Warp gồm bao nhiêu luồng và hiện tượng Warp Divergence xảy ra khi nào?",
+            options: {
+              A: "16 luồng; xảy ra khi các block có kích thước khác nhau.",
+              B: "32 luồng; xảy ra khi các luồng trong cùng một warp đi theo các nhánh điều kiện (if/else) khác nhau, buộc phần cứng thực thi tuần tự từng nhánh.",
+              C: "64 luồng; xảy ra khi gọi cudaFree trước cudaMemcpy.",
+              D: "1024 luồng; xảy ra khi thiếu __syncthreads()."
+            },
+            answer: "B",
+            explain: "Một Warp có 32 threads thực thi cùng một lệnh tại một thời điểm (SIMT). Nếu rẽ nhánh khác nhau trong cùng warp, các luồng không thuộc nhánh đang chạy bị mask (chờ) làm giảm hiệu suất."
+          },
+          {
+            num: "Q26 (CUDA mới)", type: "mcq",
+            question: "Global Memory Coalescing (hợp nhất truy cập bộ nhớ toàn cục) trong CUDA đạt hiệu quả cao nhất khi nào?",
+            options: {
+              A: "Khi các luồng trong một warp truy cập các địa chỉ nhớ ngẫu nhiên cách xa nhau.",
+              B: "Khi các luồng liên tiếp trong cùng một warp truy cập các ô nhớ liên tiếp và được căn chỉnh (aligned) trong Global Memory.",
+              C: "Khi chỉ có 1 luồng duy nhất trong block đọc toàn bộ mảng.",
+              D: "Khi đặt toàn bộ dữ liệu vào biến local của từng luồng."
+            },
+            answer: "B",
+            explain: "Khi thread 0, 1, 2... trong warp truy cập địa chỉ liên tiếp (ví dụ A[idx]), bộ điều khiển bộ nhớ gộp được các yêu cầu thành rất ít giao dịch (transactions), tối đa hóa băng thông Global Memory."
+          },
+          {
+            num: "Q27 (CUDA mới)", type: "mcq",
+            question: "Hiện tượng Bank Conflict (xung đột bank) xảy ra ở loại bộ nhớ nào trong CUDA?",
+            options: {
+              A: "Registers",
+              B: "Shared Memory",
+              C: "Constant Memory",
+              D: "Host RAM"
+            },
+            answer: "B",
+            explain: "Shared Memory được chia thành 32 memory banks. Nếu nhiều luồng trong cùng warp truy cập các địa chỉ khác nhau nhưng rơi vào cùng một bank, các truy cập bị tuần tự hóa (Bank Conflict)."
+          },
+          {
+            num: "Q28 (CUDA mới)", type: "mcq",
+            question: "Trong tối ưu nhân ma trận trên CUDA bằng kỹ thuật Tiling (dùng Shared Memory), tại sao thường phải gọi __syncthreads() hai lần trong mỗi bước lặp qua các tile?",
+            options: {
+              A: "Để đồng bộ giữa CPU và GPU.",
+              B: "Lần 1 đợi toàn bộ luồng nạp xong dữ liệu của tile vào Shared Memory trước khi tính; Lần 2 đợi toàn bộ luồng tính xong trước khi ghi đè tile kế tiếp vào Shared Memory.",
+              C: "Để giải phóng Shared Memory về lại Global Memory.",
+              D: "Vì CUDA bắt buộc mỗi vòng for phải có 2 lệnh __syncthreads() mới biên dịch được."
+            },
+            answer: "B",
+            explain: "Lần __syncthreads() thứ nhất tránh đọc dữ liệu chưa được luồng khác nạp (RAW); lần thứ hai tránh luồng chạy nhanh ghi đè tile mới khi luồng chậm chưa tính xong tile cũ (WAR)."
+          },
+          {
+            num: "Q29 (CUDA mới)", type: "mcq",
+            question: "Unified Memory trong CUDA được cấp phát bằng hàm nào và có đặc điểm gì?",
+            options: {
+              A: "cudaMallocHost(); chỉ CPU đọc được.",
+              B: "cudaMallocManaged(); tạo một không gian địa chỉ thống nhất cho cả CPU và GPU, hệ thống tự động di chuyển dữ liệu (page migration) khi cần.",
+              C: "cudaMallocPitch(); chỉ dùng cho ảnh 2D.",
+              D: "__shared__; tự động đồng bộ giữa mọi block."
+            },
+            answer: "B",
+            explain: "cudaMallocManaged() giúp đơn giản hóa lập trình bằng con trỏ dùng chung giữa Host và Device, tự động di chuyển dữ liệu theo cơ chế page-fault (cần lưu ý chi phí di chuyển trang hoặc dùng cudaMemPrefetchAsync để tối ưu)."
+          },
+          {
+            num: "Q30 (CUDA mới)", type: "mcq",
+            question: "CUDA Streams (cudaStream_t) kết hợp với cudaMemcpyAsync() trên Pinned Memory (cudaMallocHost) mang lại lợi ích gì?",
+            options: {
+              A: "Loại bỏ hoàn toàn bộ nhớ Global Memory của GPU.",
+              B: "Cho phép chạy nhiều kernel độc lập đồng thời và chồng lấp việc truyền dữ liệu CPU↔GPU với quá trình tính toán của kernel.",
+              C: "Tự động chia nhỏ một warp 32 luồng thành 32 warp 1 luồng.",
+              D: "Cho phép GPU tự động kết nối mạng LAN không cần MPI."
+            },
+            answer: "B",
+            explain: "Các lệnh trong các Stream khác nhau có thể thực thi đồng thời (concurrent kernels) và tận dụng Copy Engine để overlap truyền dữ liệu DMA với Compute Engine (bắt buộc host memory phải là pinned/page-locked)."
+          },
+          {
+            num: "Q31 (CUDA mới)", type: "mcq",
+            question: "Ưu điểm mới của Cooperative Groups (CUDA 9+) so với hàm __syncthreads() truyền thống là gì?",
+            options: {
+              A: "Cho phép định nghĩa nhóm luồng linh hoạt (nhỏ hơn block hoặc toàn Grid với grid.sync()) để đồng bộ an toàn thay vì chỉ cố định ở phạm vi 1 block.",
+              B: "Thay thế hoàn toàn nhu cầu dùng kernel <<<grid, block>>>.",
+              C: "Tự động sửa lỗi memory coalescing.",
+              D: "Chạy được trên CPU không cần card đồ họa NVIDIA."
+            },
+            answer: "A",
+            explain: "Cooperative Groups mở rộng khả năng đồng bộ sang mức phân nhóm (tile/warp) và đồng bộ toàn lưới (grid_group::sync() khi launch bằng cudaLaunchCooperativeKernel)."
+          },
+          {
+            num: "Q32 (CUDA mới)", type: "mcq",
+            question: "CUDA Graphs (tính năng hiện đại từ CUDA 10+) được sử dụng để giải quyết vấn đề hiệu năng nào?",
+            options: {
+              A: "Giảm chi phí CPU launch overhead khi phải gọi lặp đi lặp lại một chuỗi rất nhiều kernel nhỏ và thao tác memcpy.",
+              B: "Thay thế thư viện OpenMP trên CPU.",
+              C: "Vẽ biểu đồ hiệu năng trực tiếp ra file ảnh PNG từ trong kernel.",
+              D: "Tăng dung lượng VRAM vật lý của GPU."
+            },
+            answer: "A",
+            explain: "CUDA Graphs ghi nhận toàn bộ chuỗi công việc (kernels + memcopies + dependencies) thành một đồ thị và phóng cả đồ thị chỉ bằng một lần launch, giảm mạnh độ trễ điều khiển từ CPU."
+          },
+          {
+            num: "Q33 (Chương 7–12)", type: "mcq",
+            question: "Hiện tượng False Sharing (chia sẻ giả) trên hệ thống Shared Memory đa nhân xảy ra khi nào?",
+            options: {
+              A: "Khi hai luồng cùng ghi vào đúng một biến toàn cục không có mutex.",
+              B: "Khi các luồng cập nhật các biến độc lập nhau nhưng các biến đó nằm chung trên một Cache Line, khiến phần cứng liên tục vô hiệu hóa cache lẫn nhau.",
+              C: "Khi một tiến trình MPI gửi nhầm rank đích.",
+              D: "Khi GPU dùng quá nhiều Shared Memory làm Occupancy giảm xuống 0."
+            },
+            answer: "B",
+            explain: "Dù không sai kết quả logic (không phải data race), các lõi CPU vẫn phải tranh chấp quyền sở hữu độc quyền của cùng một Cache Line (thường 64 bytes), làm hiệu năng tụt thê thảm."
+          },
+          {
+            num: "Q34 (Chương 7–12)", type: "mcq",
+            question: "Sự khác nhau cốt lõi giữa Định luật Amdahl và Định luật Gustafson là gì?",
+            options: {
+              A: "Amdahl giả định kích thước bài toán cố định (Strong Scaling), còn Gustafson giả định kích thước bài toán tăng tỷ lệ thuận với số bộ xử lý (Weak Scaling).",
+              B: "Gustafson chỉ áp dụng cho GPU, Amdahl chỉ áp dụng cho CPU đơn nhân.",
+              C: "Amdahl cho rằng speedup có thể vượt quá số bộ xử lý P.",
+              D: "Hai định luật cho công thức giống hệt nhau."
+            },
+            answer: "A",
+            explain: "Amdahl bi quan vì phần tuần tự chặn trần speedup khi kích thước bài toán giữ nguyên; Gustafson thực tế hơn cho HPC khi thêm CPU thì người dùng giải bài toán lớn hơn trong cùng khoảng thời gian."
+          },
+          {
+            num: "Q35 (Chương 7–12)", type: "mcq",
+            question: "Trong đánh giá hiệu năng HPC, Weak Scaling (khả năng mở rộng yếu) đo lường điều gì?",
+            options: {
+              A: "Thời gian chạy thay đổi thế nào khi giữ nguyên tổng kích thước bài toán và tăng số CPU.",
+              B: "Thời gian chạy có giữ ổn định hay không khi tăng số CPU đồng thời tăng kích thước bài toán sao cho khối lượng việc trên mỗi CPU không đổi.",
+              C: "Tỷ lệ cache miss trên bộ nhớ L1.",
+              D: "Số lượng lỗi biên dịch trong chương trình song song."
+            },
+            answer: "B",
+            explain: "Strong scaling = cố định tổng kích thước bài toán, tăng P. Weak scaling = cố định kích thước bài toán trên mỗi bộ xử lý (N/P không đổi), tăng cả N và P."
+          },
+          {
+            num: "Q36 (Chương 7–12)", type: "mcq",
+            question: "So sánh hai thuật toán Parallel Prefix Sum (Scan) trên mảng N phần tử: Hillis-Steele và Blelloch, phát biểu nào ĐÚNG?",
+            options: {
+              A: "Hillis-Steele có tổng khối lượng phép tính (Work) là O(N log N), còn Blelloch đạt Work tối ưu O(N) với cùng độ sâu (Span) O(log N).",
+              B: "Blelloch không thể chạy song song trên GPU.",
+              C: "Hillis-Steele có độ sâu Span là O(N^2).",
+              D: "Cả hai đều có tổng số phép tính O(N^2)."
+            },
+            answer: "A",
+            explain: "Hillis-Steele đơn giản nhưng không work-efficient (Work = O(N log N)); Blelloch dùng 2 pha Up-sweep và Down-sweep nên đạt Work-efficient O(N) và Span O(log N)."
+          },
+          {
+            num: "Q37 (Chương 7–12)", type: "mcq",
+            question: "Vì sao thuật toán Bitonic Sort thường được ưa chuộng trên GPU/CUDA hoặc phần cứng song song hơn Quick Sort truyền thống?",
+            options: {
+              A: "Vì Bitonic Sort có độ phức tạp tuần tự O(N) nhanh hơn O(N log N).",
+              B: "Vì Bitonic Sort là mạng so sánh cố định (data-oblivious), luồng thực thi không phụ thuộc vào giá trị dữ liệu nên dễ đồng bộ và không bị lệch tải.",
+              C: "Vì Bitonic Sort không cần bộ nhớ tạm và chỉ chạy trên 1 luồng.",
+              D: "Vì Quick Sort không thể cài đặt bằng đệ quy."
+            },
+            answer: "B",
+            explain: "Mạng sắp xếp Bitonic có mẫu truy cập và so sánh-hoán đổi xác định trước (Span O(log^2 N)), tránh được vấn đề lệch kích thước phân hoạch (load imbalance) của Quick Sort."
+          },
+          {
+            num: "Q38 (Chương 7–12)", type: "mcq",
+            question: "Thuật toán Cannon cho phép nhân hai ma trận vuông trên lưới 2D của các tiến trình MPI tối ưu điều gì?",
+            options: {
+              A: "Giảm dung lượng bộ nhớ và chi phí truyền thông bằng cách sắp xếp lệch ban đầu (skew) rồi dịch vòng từng bước ma trận con A sang trái và B lên trên.",
+              B: "Chuyển phép nhân ma trận thành phép sắp xếp nổi bọt.",
+              C: "Ép mọi tiến trình phải gửi toàn bộ ma trận A và B về tiến trình 0.",
+              D: "Chỉ chạy được khi có đúng 2 tiến trình."
+            },
+            answer: "A",
+            explain: "Cannon's algorithm phân bố các block ma trận trên lưới P = q × q tiến trình, căn chỉnh lệch (initial skew) và dịch chuyển tuần hoàn theo hàng/cột giúp bộ nhớ mỗi tiến trình chỉ là O(N^2 / P)."
+          },
+          {
+            num: "Q39 (Chương 7–12)", type: "mcq",
+            question: "Khi song song hóa thuật toán duyệt đồ thị theo chiều rộng (Level-synchronous Parallel BFS), vấn đề hiệu năng phổ biến nhất trên đồ thị thực tế (scale-free / bậc đỉnh chênh lệch lớn) là gì?",
+            options: {
+              A: "Đồ thị không có đường đi ngắn nhất.",
+              B: "Mất cân bằng tải (Load Imbalance) giữa các luồng và tranh chấp nguyên tử khi đánh dấu các đỉnh đã thăm (visited).",
+              C: "BFS luôn cho kết quả sai khi chạy song song.",
+              D: "Không thể biểu diễn đồ thị bằng mảng CSR."
+            },
+            answer: "B",
+            explain: "Trong đồ thị thực tế, một số đỉnh hub có bậc rất lớn khiến luồng xử lý đỉnh đó tốn nhiều thời gian hơn hẳn các luồng khác, đồng thời nhiều luồng có thể cùng khám phá một đỉnh kề gây tranh chấp atomic CAS."
+          },
+          {
+            num: "Q40 (Chương 7–12)", type: "mcq",
+            question: "Khi song song hóa thuật toán Floyd-Warshall tìm đường đi ngắn nhất mọi cặp đỉnh (k là vòng ngoài cùng, i và j ở hai vòng trong), vòng lặp nào KHÔNG THỂ song song hóa trực tiếp giữa các bước khác nhau?",
+            options: {
+              A: "Vòng lặp theo i",
+              B: "Vòng lặp theo j",
+              C: "Vòng lặp ngoài cùng theo k (vì bước k+1 phụ thuộc kết quả ma trận sau bước k)",
+              D: "Cả ba vòng i, j, k đều phụ thuộc nhau nên không song song hóa được gì"
+            },
+            answer: "C",
+            explain: "Tại một bước k cố định, việc cập nhật D[i][j] = min(D[i][j], D[i][k] + D[k][j]) độc lập giữa các cặp (i, j) nên có thể song song hóa hai vòng i, j; nhưng vòng k phải chạy tuần tự và đồng bộ giữa các bước k."
+          },
+          {
+            num: "TL1 (Tự luận ngắn mẫu)", type: "essay",
+            question: "Câu tự luận 1: Một chương trình tuần tự mất 100 giây, trong đó 80% thời gian có thể song song hóa hoàn toàn, 20% còn lại là phần tuần tự. (a) Tính thời gian chạy song song và Speedup trên 8 bộ xử lý theo định luật Amdahl, cũng như Speedup tối đa khi P → ∞. (b) Nếu chạy bằng OpenMP và mỗi luồng liên tục cộng dồn vào mảng sum[thread_id] khiến hiệu năng sụt giảm mạnh dù không có race condition, hãy nêu tên hiện tượng và cách khắc phục ngắn gọn nhất.",
+            essayAnswer: [
+              "a) Theo định luật Amdahl (f = 0.8, 1 − f = 0.2): Với P = 8, S(8) = 1 / (0.2 + 0.8/8) = 1 / 0.3 ≈ 3.33×; Thời gian chạy T(8) = 100 × 0.3 = 30 giây. Khi P → ∞, Speedup tối đa S_max = 1 / (1 − f) = 1 / 0.2 = 5×.",
+              "b) Hiện tượng: False Sharing (chia sẻ giả) — các phần tử sum[0], sum[1]... nằm cạnh nhau trên cùng một Cache Line (64 bytes), khiến các lõi CPU liên tục làm mất hiệu lực cache của nhau qua giao thức cache coherence.",
+              "Cách khắc phục: Mỗi luồng tính vào biến cục bộ (local_sum) nằm trong thanh ghi/stack riêng rồi mới cộng dồn một lần, hoặc dùng mệnh đề reduction(+:total) trong OpenMP, hoặc đệm căn lề alignas(64)."
+            ],
+            explain: "Dạng câu tự luận kinh điển kiểm tra đồng thời khả năng tính toán công thức hiệu năng (Amdahl) và chẩn đoán vấn đề phần cứng Shared Memory (False Sharing)."
+          },
+          {
+            num: "TL2 (Tự luận ngắn mẫu)", type: "essay",
+            question: "Câu tự luận 2: Khi giải phương trình truyền nhiệt 1D hoặc mô hình D2Q9 trên lưới chia miền 1D giữa các tiến trình MPI (rank 0..size-1), mỗi tiến trình cần trao đổi cột biên (Halo / Ghost Column) với láng giềng trái (rank - 1) và phải (rank + 1) ở mỗi bước lặp. Hãy giải thích vì sao cách viết mọi rank cùng gọi MPI_Send() trước rồi mới gọi MPI_Recv() dễ gây treo (Deadlock) và viết ngắn gọn đoạn code MPI đúng để khắc phục.",
+            code: `// Giả sử đã có cột biên gửi trái/phải và vùng nhận ghost_left, ghost_right
+// Viết giải pháp tránh deadlock bằng MPI_Sendrecv hoặc MPI_Isend/MPI_Irecv`,
+            essayAnswer: [
+              "Nguyên nhân Deadlock: Hàm MPI_Send chuẩn có thể bị chặn (blocking) chờ tới khi bên nhận gọi MPI_Recv tương ứng (đặc biệt khi kích thước cột biên vượt quá eager buffer của MPI). Nếu mọi tiến trình đều dừng ở MPI_Send thì không tiến trình nào đi tới được MPI_Recv.",
+              "Cách khắc phục 1 (Dùng Non-blocking): Gọi MPI_Irecv và MPI_Isend cho cả hai phía trái/phải để không bị chặn, sau đó gọi MPI_Waitall() đợi tất cả hoàn tất trước khi bước vào tính toán nội miền.",
+              "Cách khắc phục 2 (Dùng MPI_Sendrecv): Dùng cặp MPI_Sendrecv để gửi sang phải và nhận từ trái (hoặc ngược lại) trong một thao tác nguyên tử an toàn; chú ý kiểm tra điều kiện biên rank > 0 và rank < size - 1 (hoặc dùng MPI_PROC_NULL)."
+            ],
+            codeAnswer: `MPI_Request reqs[4]; int cnt = 0;
+if (rank > 0) {
+    MPI_Irecv(ghost_left,  len, MPI_DOUBLE, rank - 1, 0, MPI_COMM_WORLD, &reqs[cnt++]);
+    MPI_Isend(send_left,   len, MPI_DOUBLE, rank - 1, 1, MPI_COMM_WORLD, &reqs[cnt++]);
+}
+if (rank < size - 1) {
+    MPI_Irecv(ghost_right, len, MPI_DOUBLE, rank + 1, 1, MPI_COMM_WORLD, &reqs[cnt++]);
+    MPI_Isend(send_right,  len, MPI_DOUBLE, rank + 1, 0, MPI_COMM_WORLD, &reqs[cnt++]);
+}
+MPI_Waitall(cnt, reqs, MPI_STATUSES_IGNORE);`,
+            explain: "Lưu ý matching tag chéo (gửi trái tag 1 khớp với nhận từ phải tag 1; gửi phải tag 0 khớp với nhận từ trái tag 0) để không nhận nhầm thông điệp từ hai phía."
+          },
+          {
+            num: "TL3 (Tự luận ngắn mẫu)", type: "essay",
+            question: "Câu tự luận 3: Cho bài toán nhân hai ma trận vuông C = A × B kích thước N × N trên GPU CUDA. Hãy nêu ngắn gọn 2 nguyên nhân khiến cài đặt ngây thơ (mỗi thread đọc trực tiếp hàng A và cột B từ Global Memory) có hiệu năng thấp, và giải thích cách dùng Shared Memory Tiling để khắc phục (nêu rõ vai trò của __syncthreads()).",
+            essayAnswer: [
+              "Nguyên nhân 1 (Băng thông Global Memory & Tái sử dụng dữ liệu kém): Mỗi phần tử của A và B bị đọc lặp lại N lần từ Global Memory vốn có độ trễ hàng trăm chu kỳ xung nhịp.",
+              "Nguyên nhân 2 (Truy cập không hợp nhất - Uncoalesced access): Khi đọc theo cột của ma trận B (lưu theo row-major), các thread liền kề trong warp truy cập cách nhau N phần tử nên không gộp được giao dịch bộ nhớ (hoặc dễ gây stride lớn).",
+              "Giải pháp Shared Memory Tiling: Chia ma trận thành các ô vuông TILE_SIZE × TILE_SIZE. Ở mỗi bước, cả thread block hợp tác nạp 1 tile của A và 1 tile của B từ Global Memory vào Shared Memory (tốc độ nhanh hơn nhiều lần) để mọi thread trong block dùng chung. Gọi __syncthreads() lần 1 sau khi nạp xong để đảm bảo đủ dữ liệu trước khi nhân cộng; gọi __syncthreads() lần 2 sau khi tính xong tile hiện tại để tránh thread nhanh ghi đè tile kế tiếp trước khi thread chậm tính xong."
+            ],
+            explain: "Đây là câu hỏi trọng tâm nhất về tối ưu kiến trúc GPU trong Chương 5 (CUDA)."
+          },
+          {
+            num: "TL4 (Tự luận ngắn mẫu)", type: "essay",
+            question: "Câu tự luận 4: Đoạn mã C++ đa luồng dưới đây có 3 lỗi nghiêm trọng liên quan đến an toàn luồng và quản lý vòng đời luồng. Hãy chỉ ra đủ 3 lỗi và nêu cách sửa ngắn gọn.",
+            code: `#include <thread>
+#include <vector>
+#include <mutex>
+
+int total = 0;
+std::mutex m1, m2;
+
+void worker(int id, int& out) {
+    if (id % 2 == 0) { m1.lock(); m2.lock(); }
+    else             { m2.lock(); m1.lock(); }
+    total += id;
+    out = total;
+    m1.unlock(); m2.unlock();
+}
+
+int main() {
+    int res = 0;
+    std::thread t1(worker, 1, res);
+    std::thread t2(worker, 2, res);
+    return 0;
+}`,
+            essayAnswer: [
+              "Lỗi 1 (Deadlock do khóa ngược thứ tự mutex): Luồng id chẵn khóa m1 → m2 trong khi luồng id lẻ khóa m2 → m1, dễ khóa chéo nhau. Sửa bằng std::scoped_lock lock(m1, m2); (vừa tránh deadlock vừa tự động unlock theo RAII).",
+              "Lỗi 2 (Truyền tham chiếu sai cách trong std::thread): Biến res được truyền trực tiếp vào std::thread t1(worker, 1, res) sẽ gây lỗi biên dịch (vì std::thread mặc định copy đối số, không bind vào tham số int& out). Sửa thành std::ref(res) (và lưu ý ở đây hai luồng còn ghi chung vào biến res gây data race nếu dùng chung một biến out).",
+              "Lỗi 3 (Quên .join() trước khi hủy std::thread): Hàm main() kết thúc trước khi gọi t1.join(); t2.join(); khiến hàm hủy ~thread() gọi std::terminate() làm crash chương trình. Sửa bằng gọi t1.join(); t2.join(); hoặc dùng std::jthread (C++20)."
+            ],
+            explain: "Tổng hợp 3 lỗi kinh điển hay kiểm tra nhất trong C++ Concurrency: Deadlock thứ tự khóa, std::ref(), và quên join()."
+          },
+          {
+            num: "TL5 (Tự luận ngắn mẫu)", type: "essay",
+            question: "Câu tự luận 5: So sánh ngắn gọn phương pháp tính tổng một mảng N phần tử (Parallel Reduction) với cây nhị phân so với cách dùng biến cộng dồn dùng chung có mutex/critical. Nêu độ phức tạp thời gian (Span) và lưu ý tránh Warp Divergence khi cài đặt Reduction trên CUDA.",
+            essayAnswer: [
+              "So sánh: Nếu để P luồng cùng cộng vào 1 biến chung qua mutex/#pragma omp critical, các luồng phải xếp hàng tuần tự hóa tại điểm khóa ⇒ thời gian vẫn là O(N), không tận dụng được song song. Ngược lại, Parallel Reduction theo cây nhị phân cho các cặp phần tử cộng song song độc lập theo từng tầng ⇒ thời gian song song (Span) giảm xuống O(log₂ N) với tổng số phép cộng Work = O(N).",
+              "Lưu ý tránh Warp Divergence trên CUDA: Ở mỗi bước giảm nửa số phần tử, nếu viết kiểm tra điều kiện kiểu (tid % (2*stride) == 0) thì các luồng hoạt động và nghỉ bị xen kẽ trong cùng một Warp, gây Warp Divergence. Cách tối ưu là dùng chỉ số liên tiếp (sequential addressing): ở bước stride s, chỉ các luồng có tid < s hoạt động (sdata[tid] += sdata[tid + s]), giúp các luồng đang hoạt động dồn về đầu block và giảm dần số warp phải chạy."
+            ],
+            explain: "Kết nối kiến thức lý thuyết cây nhị phân (Chương 8–9) với kỹ thuật tối ưu thực tế trên OpenMP/CUDA."
+          }
+        ]
       }
     ];
 
@@ -2499,11 +3181,20 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
           top.className = "q-top";
           const badges = document.createElement("div");
           badges.className = "q-badges";
+          const typeBadgeClass = item.type === "mcq"
+            ? "badge-mcq"
+            : item.type === "essay"
+              ? "badge-essay"
+              : "badge-code";
+          const typeLabel = item.type === "mcq"
+            ? "Trắc nghiệm"
+            : item.type === "essay"
+              ? "Tự luận ngắn"
+              : "Điền Code";
           badges.innerHTML = `
             <span class="badge">${exam.id.toUpperCase()} · ${escapeHtml(item.num)}</span>
-            <span class="badge ${item.type === "mcq" ? "badge-mcq" : "badge-code"}">
-              ${item.type === "mcq" ? "Trắc nghiệm" : "Điền Code"}
-            </span>
+            <span class="badge ${typeBadgeClass}">${typeLabel}</span>
+            ${exam.id === "de5" ? '<span class="badge badge-warn">Mở rộng · Luyện tập</span>' : ""}
             ${item.note ? '<span class="badge badge-warn">Có lưu ý đề</span>' : ""}
           `;
           top.appendChild(badges);
@@ -2582,6 +3273,31 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
             expP.className = "explain-line";
             expP.textContent = `Giải thích: ${item.explain}`;
             inner.appendChild(expP);
+          } else if (item.type === "essay") {
+            if (item.essayAnswer?.length) {
+              const ul = document.createElement("ul");
+              ul.className = "essay-points";
+              for (const pt of item.essayAnswer) {
+                const li = document.createElement("li");
+                li.textContent = pt;
+                ul.appendChild(li);
+              }
+              inner.appendChild(ul);
+            }
+            if (item.codeAnswer) {
+              const bPre = document.createElement("pre");
+              bPre.setAttribute("tabindex", "0");
+              const bCode = document.createElement("code");
+              bCode.textContent = item.codeAnswer;
+              bPre.appendChild(bCode);
+              inner.appendChild(bPre);
+            }
+            if (item.explain) {
+              const expP = document.createElement("p");
+              expP.className = "explain-line";
+              expP.textContent = `Ghi chú ôn tập: ${item.explain}`;
+              inner.appendChild(expP);
+            }
           } else if (item.blanks) {
             const bList = document.createElement("div");
             bList.className = "code-blank-list";
@@ -2615,7 +3331,7 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
           details.appendChild(inner);
           card.appendChild(details);
           card.dataset.searchText = (
-            `${exam.id} ${item.num} ${item.question} ${item.questionVi ?? ""} ${item.code ?? ""} ${JSON.stringify(item.options ?? {})} ${JSON.stringify(item.optionsVi ?? {})} ${item.explain ?? ""} ${JSON.stringify(item.blanks ?? [])}`
+            `${exam.id} ${item.num} ${item.question} ${item.questionVi ?? ""} ${item.code ?? ""} ${JSON.stringify(item.options ?? {})} ${JSON.stringify(item.optionsVi ?? {})} ${item.explain ?? ""} ${JSON.stringify(item.blanks ?? [])} ${JSON.stringify(item.essayAnswer ?? [])} ${item.codeAnswer ?? ""}`
           ).toLowerCase();
 
           list.appendChild(card);
@@ -2675,8 +3391,8 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
     }
 
     // Filter by type
-    const TYPE_LABELS = { all: "Loại: Tất cả", mcq: "Loại: Trắc nghiệm", code: "Loại: Điền Code" };
-    const TYPE_ORDER = ["all", "mcq", "code"];
+    const TYPE_LABELS = { all: "Loại: Tất cả", mcq: "Loại: Trắc nghiệm", code: "Loại: Điền Code", essay: "Loại: Tự luận ngắn" };
+    const TYPE_ORDER = ["all", "mcq", "code", "essay"];
     typeToggleBtn.addEventListener("click", () => {
       const nextIdx = (TYPE_ORDER.indexOf(activeType) + 1) % TYPE_ORDER.length;
       activeType = TYPE_ORDER[nextIdx];
@@ -2706,8 +3422,13 @@ tichphan = (fa + fb + 2*tong_global)*h/2;`,
       const correct = optBtn.dataset.correct;
       for (const b of ul.querySelectorAll(".opt-btn")) {
         delete b.dataset.state;
+        b.querySelector(".opt-tag")?.remove();
         if (b.dataset.optKey === correct) {
           b.dataset.state = "correct";
+          const tag = document.createElement("span");
+          tag.className = "opt-tag";
+          tag.textContent = "✓ Đúng";
+          b.appendChild(tag);
         } else if (b.dataset.optKey === chosen && chosen !== correct) {
           b.dataset.state = "wrong";
         }
